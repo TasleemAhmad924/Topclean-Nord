@@ -31,7 +31,7 @@ function serviceRedirects(
 
 const legacyRedirects = new Map<string, string>([
   ...serviceRedirects("baureinigung", "/bauendreinigung", ["luebeck"]),
-  ...serviceRedirects("bodenreinigung", "/unterhaltsreinigung", legacyLocationSlugs),
+  ...serviceRedirects("bodenreinigung", "/bodenreinigung", legacyLocationSlugs),
   ...serviceRedirects("bueroreinigung", "/bueroreinigung", [
     "bad-schwartau",
     "eutin",
@@ -51,17 +51,21 @@ const legacyRedirects = new Map<string, string>([
     "/ferienwohnungsreinigung/ostsee",
     legacyLocationSlugs.filter((location) => location !== "bad-schwartau" && location !== "stockelsdorf"),
   ),
-  ...serviceRedirects("fitnessstudio-reinigung", "/unterhaltsreinigung", ["luebeck"]),
-  ...serviceRedirects("gebaeudereinigung", "/", ["luebeck"]),
-  ...serviceRedirects("grundreinigung", "/unterhaltsreinigung", ["luebeck"]),
-  ...serviceRedirects("hotelreinigung", "/unterhaltsreinigung", ["luebeck", "travemuende"]),
+  ...serviceRedirects("fitnessstudio-reinigung", "/fitnessstudio-reinigung", ["luebeck"]),
+  // Garden care is offered by a separate business; the closest service here is the caretaker service.
+  ...serviceRedirects("gartenservice", "/hausmeisterservice", ["luebeck"]),
+  ...serviceRedirects("gebaeudereinigung", "/gebaeudereinigung", ["luebeck"]),
+  ...serviceRedirects("grundreinigung", "/grundreinigung", ["luebeck"]),
+  ...serviceRedirects("hotelreinigung", "/hotelreinigung", ["luebeck", "travemuende"]),
   ...serviceRedirects("praxisreinigung", "/praxisreinigung", ["luebeck"]),
-  ...serviceRedirects("schulreinigung", "/unterhaltsreinigung", ["luebeck"]),
+  ...serviceRedirects("privathaushalt-reinigung", "/privathaushalt-reinigung", ["luebeck"]),
+  ...serviceRedirects("schulreinigung", "/schulreinigung", ["luebeck"]),
   ...serviceRedirects("treppenhaus-reinigung", "/treppenhausreinigung", legacyLocationSlugs),
   ...serviceRedirects("winterdienst", "/winterdienst", ["luebeck"]),
-  ["/kontakt", "/#kontakt"],
-  ["/services", "/#leistungsbereiche"],
-  ["/unternehmen", "/"],
+  ["/services", "/leistungen"],
+  ["/unternehmen", "/ueber-uns"],
+  ["/impressionen", "/#referenzen"],
+  ["/faq", "/#faq"],
 ]);
 
 export function proxy(request: NextRequest) {

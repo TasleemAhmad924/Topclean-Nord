@@ -23,6 +23,16 @@ const services = new Set([
   "ferienwohnungsreinigung",
   "glasreinigung",
   "bauendreinigung",
+  "gebaeudereinigung",
+  "bueroreinigung",
+  "praxisreinigung",
+  "kita-reinigung",
+  "schulreinigung",
+  "hotelreinigung",
+  "fitnessstudio-reinigung",
+  "grundreinigung",
+  "bodenreinigung",
+  "privathaushalt-reinigung",
   "sonstiges",
 ]);
 
@@ -33,6 +43,10 @@ const customerTypes = new Set([
   "hausverwaltung-weg",
   "wohnungsunternehmen",
   "ferienvermietung-agentur",
+  "schule-bildung",
+  "hotel-gastgewerbe",
+  "fitness-sport",
+  "privathaushalt",
   "sonstiges",
 ]);
 

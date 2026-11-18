@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import {
   getStoredConsent,
@@ -10,20 +10,27 @@ import {
 } from "@/lib/cookieConsent";
 import { Button } from "@/components/ui/Button";
 
+function subscribe(onChange: () => void) {
+  window.addEventListener(COOKIE_CONSENT_CHANGED_EVENT, onChange);
+  window.addEventListener("storage", onChange);
+  return () => {
+    window.removeEventListener(COOKIE_CONSENT_CHANGED_EVENT, onChange);
+    window.removeEventListener("storage", onChange);
+  };
+}
+
 export function CookieConsent() {
-  const [visible, setVisible] = useState(false);
+  // Server snapshot "true" keeps the banner out of the static HTML; the client decides after hydration.
+  const hasConsent = useSyncExternalStore(subscribe, () => getStoredConsent() !== null, () => true);
+  const [forcedOpen, setForcedOpen] = useState(false);
 
   useEffect(() => {
-    setVisible(!getStoredConsent());
-    const openBanner = () => setVisible(true);
-    const onChange = () => setVisible(!getStoredConsent());
+    const openBanner = () => setForcedOpen(true);
     window.addEventListener(OPEN_COOKIE_BANNER_EVENT, openBanner);
-    window.addEventListener(COOKIE_CONSENT_CHANGED_EVENT, onChange);
-    return () => {
-      window.removeEventListener(OPEN_COOKIE_BANNER_EVENT, openBanner);
-      window.removeEventListener(COOKIE_CONSENT_CHANGED_EVENT, onChange);
-    };
+    return () => window.removeEventListener(OPEN_COOKIE_BANNER_EVENT, openBanner);
   }, []);
+
+  const visible = forcedOpen || !hasConsent;
 
   if (!visible) return null;
 
@@ -45,7 +52,7 @@ export function CookieConsent() {
           <Button
             onClick={() => {
               storeConsent();
-              setVisible(false);
+              setForcedOpen(false);
             }}
           >
             Verstanden

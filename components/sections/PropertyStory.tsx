@@ -1,128 +1,143 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { BeforeAfter } from "@/components/ui/BeforeAfter";
+import { ArrowUpRight, Check } from "lucide-react";
 import type { StoryPanel } from "@/lib/servicePageContent";
 
 export function PropertyStory({
   panels,
-  eyebrow,
   headingId,
   cta,
 }: {
   panels: StoryPanel[];
-  eyebrow: string;
   headingId: string;
   cta?: { label: string; href: string };
 }) {
   const [active, setActive] = useState(0);
-  const panelRefs = useRef<(HTMLElement | null)[]>([]);
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const baseId = useId();
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const index = panelRefs.current.indexOf(entry.target as HTMLElement);
-          if (index >= 0) setActive(index);
-        }
-      },
-      { rootMargin: "-42% 0px -48% 0px" },
-    );
-    panelRefs.current.forEach((panel) => panel && observer.observe(panel));
-    return () => observer.disconnect();
-  }, []);
+  function select(index: number, focus = false) {
+    const next = (index + panels.length) % panels.length;
+    setActive(next);
+    if (focus) {
+      const tab = tabRefs.current[next];
+      tab?.focus();
+      tab?.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+    }
+  }
+
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    const keys: Record<string, number> = {
+      ArrowRight: active + 1,
+      ArrowDown: active + 1,
+      ArrowLeft: active - 1,
+      ArrowUp: active - 1,
+      Home: 0,
+      End: panels.length - 1,
+    };
+    if (!(event.key in keys)) return;
+    event.preventDefault();
+    select(keys[event.key], true);
+  }
+
+  const current = panels[active];
 
   return (
-    <section className="story" aria-labelledby={headingId}>
-      <div
-        className="page-width story-layout"
-        style={{ "--count": panels.length, "--active": active } as CSSProperties}
-      >
-        <div className="story-rail">
-          <p className="eyebrow eyebrow-light">{eyebrow}</p>
+    <section className="objects" aria-labelledby={headingId}>
+      <div className="page-width objects-layout">
+        <div className="objects-rail">
           <h2 id={headingId} data-reveal="head">
             <span>Ein Ansprechpartner.</span> <span>Mehrere Objekte.</span>
           </h2>
+          <p className="objects-lead">
+            Treppenhausreinigung, Winterdienst, Hausmeisterservice und Glasreinigung – für ein einzelnes Haus oder
+            einen ganzen Wohnungsbestand.
+          </p>
 
-          <ol className="story-index" aria-label="Objektservices">
-            {panels.map((panel, index) => (
-              <li key={panel.id}>
-                <a
-                  href={`#objekt-${panel.id}`}
-                  aria-current={index === active ? "true" : undefined}
+          <div className="objects-tabs" role="tablist" aria-label="Objektservices" onKeyDown={onKeyDown}>
+            {panels.map((panel, index) => {
+              const selected = index === active;
+              return (
+                <button
+                  key={panel.id}
+                  ref={(element) => {
+                    tabRefs.current[index] = element;
+                  }}
+                  id={`${baseId}-tab-${index}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls={`${baseId}-panel`}
+                  tabIndex={selected ? 0 : -1}
+                  className="objects-tab"
+                  onClick={() => select(index)}
+                  onMouseEnter={() => {
+                    if (window.matchMedia("(hover: hover)").matches) select(index);
+                  }}
                 >
-                  <span>{String(index + 1).padStart(2, "0")}</span>
-                  {panel.title}
-                </a>
-              </li>
-            ))}
-          </ol>
+                  <span className="objects-tab-label">{panel.title}</span>
+                  <ArrowUpRight aria-hidden size={18} strokeWidth={1.5} />
+                </button>
+              );
+            })}
+          </div>
 
           {cta && (
-            <Link className="action-link action-link-light" href={cta.href}>
-              {cta.label} <span aria-hidden>↗</span>
+            <Link className="action-link action-link-light objects-cta" href={cta.href}>
+              {cta.label} <ArrowUpRight aria-hidden size={18} strokeWidth={1.75} />
             </Link>
           )}
         </div>
 
-        <div className="story-panels">
+        <div
+          id={`${baseId}-panel`}
+          role="tabpanel"
+          aria-labelledby={`${baseId}-tab-${active}`}
+          className="objects-stage"
+          data-reveal="mask"
+        >
           {panels.map((panel, index) => (
-            <article
+            <div
               key={panel.id}
-              id={`objekt-${panel.id}`}
-              ref={(element) => {
-                panelRefs.current[index] = element;
-              }}
-              className={`story-panel${index === active ? " is-active" : ""}`}
+              className={`objects-image${index === active ? " is-active" : ""}`}
+              style={{ "--zoom": panel.image.zoom ?? 1 } as CSSProperties}
+              aria-hidden={index !== active}
             >
-              <figure className="story-figure" data-reveal="mask">
-                {panel.compareBefore ? (
-                  <BeforeAfter
-                    before={panel.compareBefore}
-                    after={panel.image.src}
-                    label={panel.image.alt}
-                    aspect="story-aspect"
-                    sizes="(min-width: 1000px) 52vw, 100vw"
-                    position={panel.image.position}
-                  />
-                ) : (
-                  <div
-                    className="story-image"
-                    style={{ "--zoom": panel.image.zoom ?? 1 } as CSSProperties}
-                  >
-                    <Image
-                      src={panel.image.src}
-                      alt={panel.image.alt}
-                      fill
-                      sizes="(min-width: 1000px) 52vw, 100vw"
-                      style={{ objectPosition: panel.image.position }}
-                    />
-                  </div>
-                )}
-                <figcaption>{panel.image.caption}</figcaption>
-              </figure>
-
-              <div className="story-copy">
-                <p className="story-number" aria-hidden>{String(index + 1).padStart(2, "0")}</p>
-                <div>
-                  <h3>
-                    <Link href={panel.href}>{panel.title}</Link>
-                  </h3>
-                  <ul>
-                    {panel.points.map((point) => (
-                      <li key={point}>{point}</li>
-                    ))}
-                  </ul>
-                </div>
-                <Link className="story-link" href={panel.href} aria-label={`${panel.title} ansehen`}>
-                  <span aria-hidden>↗</span>
-                </Link>
-              </div>
-            </article>
+              <Image
+                src={panel.image.src}
+                alt={panel.image.alt}
+                fill
+                sizes="(min-width: 1000px) 56vw, 100vw"
+                style={{ objectPosition: panel.image.position }}
+              />
+            </div>
           ))}
+
+          <span className="objects-caption">{current.image.caption}</span>
+
+          <article className="objects-card" key={current.id}>
+            <p className="objects-count">
+              {active + 1} / {panels.length}
+            </p>
+            <h3>
+              <Link href={current.href}>{current.title}</Link>
+            </h3>
+            {current.summary && <p>{current.summary}</p>}
+            <ul>
+              {current.points.map((point) => (
+                <li key={point}>
+                  <Check aria-hidden size={16} strokeWidth={2} />
+                  {point}
+                </li>
+              ))}
+            </ul>
+            <Link className="objects-card-link" href={current.href}>
+              {current.title} ansehen <ArrowUpRight aria-hidden size={16} strokeWidth={1.75} />
+            </Link>
+          </article>
         </div>
       </div>
     </section>

@@ -84,13 +84,29 @@ export function ContactForm() {
           </label>
           <select id="service" name="service" required defaultValue="">
             <option value="" disabled>Bitte auswählen</option>
-            <option value="unterhaltsreinigung">Unterhaltsreinigung</option>
-            <option value="hausmeisterservice">Hausmeisterservice</option>
-            <option value="winterdienst">Winterdienst</option>
-            <option value="treppenhausreinigung">Treppenhausreinigung</option>
-            <option value="ferienwohnungsreinigung">Ferienwohnungsreinigung</option>
-            <option value="glasreinigung">Glas- und Fensterreinigung</option>
-            <option value="bauendreinigung">Bauendreinigung</option>
+            <optgroup label="Immobilien">
+              <option value="treppenhausreinigung">Treppenhausreinigung</option>
+              <option value="winterdienst">Winterdienst</option>
+              <option value="hausmeisterservice">Hausmeisterservice</option>
+              <option value="glasreinigung">Glas- und Fensterreinigung</option>
+            </optgroup>
+            <optgroup label="Unternehmen & Einrichtungen">
+              <option value="gebaeudereinigung">Gebäudereinigung allgemein</option>
+              <option value="unterhaltsreinigung">Unterhaltsreinigung</option>
+              <option value="bueroreinigung">Büroreinigung</option>
+              <option value="praxisreinigung">Praxisreinigung</option>
+              <option value="kita-reinigung">Kita-Reinigung</option>
+              <option value="schulreinigung">Schulreinigung</option>
+              <option value="hotelreinigung">Hotelreinigung</option>
+              <option value="fitnessstudio-reinigung">Fitnessstudio-Reinigung</option>
+            </optgroup>
+            <optgroup label="Sonderreinigung, Privat & Ferien">
+              <option value="grundreinigung">Grundreinigung</option>
+              <option value="bodenreinigung">Bodenreinigung</option>
+              <option value="bauendreinigung">Bauendreinigung</option>
+              <option value="privathaushalt-reinigung">Privathaushalt</option>
+              <option value="ferienwohnungsreinigung">Ferienwohnungsreinigung</option>
+            </optgroup>
             <option value="sonstiges">Sonstiges</option>
           </select>
         </div>
@@ -106,6 +122,10 @@ export function ContactForm() {
             <option value="hausverwaltung-weg">Hausverwaltung / WEG</option>
             <option value="wohnungsunternehmen">Wohnungsunternehmen / gewerblicher Vermieter</option>
             <option value="ferienvermietung-agentur">Ferienvermietung / Agentur</option>
+            <option value="schule-bildung">Schule / Bildungseinrichtung</option>
+            <option value="hotel-gastgewerbe">Hotel / Gastgewerbe</option>
+            <option value="fitness-sport">Fitnessstudio / Sport</option>
+            <option value="privathaushalt">Privathaushalt</option>
             <option value="sonstiges">Sonstiges</option>
           </select>
         </div>

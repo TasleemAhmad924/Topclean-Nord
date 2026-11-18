@@ -1,54 +1,83 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, Phone } from "lucide-react";
 import { PropertyStory } from "@/components/sections/PropertyStory";
+import { TrustFacts } from "@/components/sections/TrustFacts";
 import { Accordion } from "@/components/ui/Accordion";
 import { BeforeAfter } from "@/components/ui/BeforeAfter";
-import { site } from "@/lib/site";
-import type { ServicePageContent } from "@/lib/servicePageContent";
-
-function jsonLdScript(data: Record<string, unknown>) {
-  return JSON.stringify(data).replace(/</g, "\\u003c");
-}
+import { businessId, contentUpdated, formatDateDe, phoneHref, serviceAreaTowns, serviceGroups, site } from "@/lib/site";
+import { defaultProcess, type ServicePageContent } from "@/lib/servicePageContent";
+import { jsonLd } from "@/lib/schema";
 
 export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
+  const url = `${site.url}${page.canonical}`;
+  const updated = page.updated ?? contentUpdated;
+  const process = page.process ?? defaultProcess;
   const breadcrumbItems = [
     { label: "Startseite", href: "/" },
-    ...(page.breadcrumb ? [page.breadcrumb] : []),
-    { label: page.title, href: page.canonical },
+    ...(page.breadcrumb ? [page.breadcrumb] : [{ label: "Leistungen", href: "/leistungen" }]),
+    { label: page.service, href: page.canonical },
   ];
-  const serviceSchema = {
+
+  const graph = {
     "@context": "https://schema.org",
-    "@type": "Service",
-    name: page.title,
-    serviceType: page.eyebrow,
-    description: page.metaDescription,
-    url: `${site.url}${page.canonical}`,
-    areaServed: page.locations,
-    provider: {
-      "@id": `${site.url}/#business`,
-    },
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: `${page.metaTitle} | ${site.shortName}`,
+        description: page.metaDescription,
+        inLanguage: "de-DE",
+        isPartOf: { "@id": `${site.url}/#website` },
+        about: { "@id": `${url}#service` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        dateModified: updated,
+        ...(page.image ? { primaryImageOfPage: `${site.url}${page.image.src}` } : {}),
+      },
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: page.service,
+        serviceType: page.service,
+        description: page.answer.text,
+        url,
+        provider: { "@id": businessId },
+        areaServed: page.canonical.includes("hamburg")
+          ? [{ "@type": "City", name: "Hamburg" }]
+          : serviceAreaTowns.map((name) => ({ "@type": "City", name })),
+        audience: page.audiences.map((audienceType) => ({ "@type": "Audience", audienceType })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: breadcrumbItems.map((item, index) => ({
+          "@type": "ListItem",
+          position: index + 1,
+          name: item.label,
+          item: `${site.url}${item.href}`,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${url}#faq`,
+        mainEntity: page.faq.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: { "@type": "Answer", text: item.answer },
+        })),
+      },
+    ],
   };
-  const breadcrumbSchema = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: breadcrumbItems.map((item, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: item.label,
-      item: `${site.url}${item.href}`,
-    })),
-  };
+
+  const relatedHrefs = new Set(page.related.map((r) => r.href));
+  const otherServices = serviceGroups
+    .flatMap((group) => group.items)
+    .filter((item) => item.href !== page.canonical && !relatedHrefs.has(item.href));
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdScript(serviceSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdScript(breadcrumbSchema) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(graph) }} />
 
       <nav className="page-width service-breadcrumbs" aria-label="Brotkrumennavigation">
         <ol>
@@ -66,16 +95,15 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
 
       <header className="page-width service-hero">
         <div className="service-hero-copy">
-          <p className="eyebrow">{page.eyebrow}</p>
           <h1>{page.displayTitle ?? page.title}</h1>
           <p className="service-hero-lead">{page.lead}</p>
           <div className="hero-actions">
-            <Link className="action-link action-link-primary" href="/#kontakt">
-              Angebot anfragen <span aria-hidden>↗</span>
+            <Link className="action-link action-link-primary" href="/kontakt">
+              Angebot anfragen <ArrowUpRight aria-hidden size={18} strokeWidth={1.75} />
             </Link>
-            <Link className="action-link action-link-text" href="/#leistungsbereiche">
-              Alle Leistungsbereiche <span aria-hidden>↗</span>
-            </Link>
+            <a className="action-link action-link-text" href={phoneHref}>
+              <Phone aria-hidden size={16} strokeWidth={1.75} /> {site.phoneDisplay}
+            </a>
           </div>
         </div>
 
@@ -85,7 +113,8 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
               src={page.image.src}
               alt={page.image.alt}
               fill
-              priority
+              loading="eager"
+              fetchPriority="high"
               sizes="(min-width: 1000px) 50vw, 100vw"
               className="service-hero-image"
               style={{ objectPosition: page.image.position }}
@@ -102,16 +131,26 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
         )}
       </header>
 
-      <section className="service-overview page-width" aria-labelledby="service-overview-title">
-        <p className="eyebrow">Leistungsumfang</p>
-        <h2 id="service-overview-title" data-reveal="head">{page.introTitle}</h2>
-        <p className="service-overview-copy">{page.intro}</p>
+      <section className="service-overview page-width" aria-labelledby="service-answer-title">
+        <h2 id="service-answer-title" data-reveal="head">{page.answer.question}</h2>
+        <p className="service-overview-copy">{page.answer.text}</p>
       </section>
+
+      <div className="service-scope">
+        <section className="service-scope-item page-width">
+          <h2>{page.scope.title}</h2>
+          <div className="service-scope-copy">
+            {page.scope.intro && <p>{page.scope.intro}</p>}
+            <ul>
+              {page.scope.points.map((point) => <li key={point}>{point}</li>)}
+            </ul>
+          </div>
+        </section>
+      </div>
 
       {page.proof && (
         <section className="service-proof" aria-labelledby="service-proof-title">
           <div className="page-width service-proof-head">
-            <p className="eyebrow">{page.proof.eyebrow}</p>
             <h2 id="service-proof-title" data-reveal="head">{page.proof.title}</h2>
           </div>
           <div className="service-proof-media" data-reveal="mask">
@@ -130,18 +169,20 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
         </section>
       )}
 
-      {page.story && (
-        <PropertyStory
-          panels={page.story}
-          eyebrow="Objektservices"
-          headingId="service-story-title"
-        />
-      )}
+      {page.story && <PropertyStory panels={page.story} headingId="service-story-title" />}
 
       <div className="service-scope">
-        {page.sections.map((section, index) => (
+        <section className="service-scope-item page-width">
+          <h2>Für wen ist das Angebot gedacht?</h2>
+          <div className="service-scope-copy">
+            <ul>
+              {page.audiences.map((audience) => <li key={audience}>{audience}</li>)}
+            </ul>
+          </div>
+        </section>
+
+        {page.sections.map((section) => (
           <section className="service-scope-item page-width" key={section.title}>
-            <p className="service-scope-number">{String(index + 1).padStart(2, "0")}</p>
             <h2>{section.title}</h2>
             <div className="service-scope-copy">
               <p>{section.body}</p>
@@ -153,20 +194,65 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
             </div>
           </section>
         ))}
+
+        <section className="service-scope-item page-width">
+          <h2>Wie läuft die Beauftragung ab?</h2>
+          <div className="service-scope-copy">
+            <ol className="service-steps">
+              {process.map((step) => <li key={step}>{step}</li>)}
+            </ol>
+          </div>
+        </section>
+
+        <section className="service-scope-item page-width">
+          <h2>Wovon hängt der Preis ab?</h2>
+          <div className="service-scope-copy">
+            <p>
+              Pauschalpreise ohne Kenntnis des Objekts wären nicht seriös. Sie erhalten ein Angebot nach Objektaufnahme
+              – es richtet sich vor allem nach diesen Punkten:
+            </p>
+            <ul>
+              {page.priceFactors.map((factor) => <li key={factor}>{factor}</li>)}
+            </ul>
+          </div>
+        </section>
       </div>
 
       <section className="service-area page-width" aria-labelledby="service-area-heading">
-        <p className="eyebrow">Einsatzgebiet</p>
-        <h2 id="service-area-heading" data-reveal="head">Vor Ort in der Region.</h2>
+        <h2 id="service-area-heading" data-reveal="head">Wo ist TopClean Nord im Einsatz?</h2>
         <ul>
           {page.locations.map((location) => <li key={location}>{location}</li>)}
         </ul>
       </section>
 
+      <TrustFacts />
+
+      <section className="service-page-faq" aria-labelledby="service-faq-title">
+        <div className="page-width service-page-faq-layout">
+          <div>
+            <h2 id="service-faq-title" data-reveal="head">Häufige Fragen.</h2>
+            <p className="page-updated">
+              Zuletzt aktualisiert: <time dateTime={updated}>{formatDateDe(updated)}</time>
+            </p>
+          </div>
+          <Accordion items={page.faq} />
+        </div>
+      </section>
+
+      <section className="service-page-cta" aria-labelledby="service-cta-title">
+        <div className="page-width service-page-cta-inner">
+          <div>
+            <h2 id="service-cta-title" data-reveal="head">Lassen Sie uns über Ihr Objekt sprechen.</h2>
+          </div>
+          <Link className="action-link action-link-primary" href="/kontakt">
+            Bedarf schildern <ArrowUpRight aria-hidden size={18} strokeWidth={1.75} />
+          </Link>
+        </div>
+      </section>
+
       <section className="service-page-related page-width" aria-labelledby="related-heading">
         <div className="service-page-related-heading">
-          <p className="eyebrow">Weiterführende Informationen</p>
-          <h2 id="related-heading" data-reveal="head">Das könnte auch passen.</h2>
+          <h2 id="related-heading" data-reveal="head">Passt dazu.</h2>
         </div>
         <ul>
           {page.related.map((related) => (
@@ -176,35 +262,23 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
                   <strong>{related.label}</strong>
                   <small>{related.description}</small>
                 </span>
-                <span aria-hidden>↗</span>
+                <ArrowUpRight aria-hidden size={22} strokeWidth={1.5} />
               </Link>
             </li>
           ))}
         </ul>
-      </section>
-
-      {page.faq && (
-        <section className="service-page-faq" aria-labelledby="service-faq-title">
-          <div className="page-width service-page-faq-layout">
-            <div>
-              <p className="eyebrow">Gut zu wissen</p>
-              <h2 id="service-faq-title" data-reveal="head">Häufige Fragen.</h2>
-            </div>
-            <Accordion items={page.faq} />
-          </div>
-        </section>
-      )}
-
-      <section className="service-page-cta" aria-labelledby="service-cta-title">
-        <div className="page-width service-page-cta-inner">
-          <div>
-            <p className="eyebrow eyebrow-light">Nächster Schritt</p>
-            <h2 id="service-cta-title" data-reveal="head">Lassen Sie uns über Ihr Objekt sprechen.</h2>
-          </div>
-          <Link className="action-link action-link-primary" href="/#kontakt">
-            Bedarf schildern <span aria-hidden>↗</span>
-          </Link>
-        </div>
+        {otherServices.length > 0 && (
+          <nav className="service-page-more" aria-label="Weitere Leistungen">
+            <p>Weitere Leistungen in Lübeck und Umgebung</p>
+            <ul>
+              {otherServices.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href}>{item.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
       </section>
     </>
   );
