@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { MessageCircle, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
+import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { phoneHref, whatsappHref } from "@/lib/site";
 
 /** Thumb-reachable contact bar, shown below 820px only (see pages.css). */
@@ -11,7 +12,7 @@ export function MobileActionBar() {
         Anrufen
       </a>
       <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-        <MessageCircle aria-hidden size={18} strokeWidth={1.75} />
+        <WhatsAppIcon size={18} className="mobile-action-bar-wa" />
         WhatsApp
       </a>
       <Link href="/#kontakt" className="mobile-action-bar-primary">

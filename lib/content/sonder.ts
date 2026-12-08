@@ -28,7 +28,7 @@ export const sonderPages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was ist eine Grundreinigung?",
       text:
-        "Eine Grundreinigung ist eine gründliche Reinigung aller vereinbarten Flächen, die auch hartnäckige Verschmutzungen, Kalk und Rückstände entfernt, die bei der Unterhaltsreinigung bleiben. Sie wird typischerweise ein- bis zweimal im Jahr, nach einem Auszug oder vor einer Übergabe durchgeführt. Die TopClean Gebäudeservice GmbH übernimmt Grundreinigungen in Lübeck für Gewerbe, Einrichtungen und Wohnungen.",
+        "Eine Grundreinigung ist eine gründliche Reinigung aller vereinbarten Flächen, die auch hartnäckige Verschmutzungen, Kalk und Rückstände entfernt, die bei der Unterhaltsreinigung bleiben. Sie wird typischerweise ein- bis zweimal im Jahr, nach einem Auszug oder vor einer Übergabe durchgeführt. Die Top Clean Gebäudeservice GmbH übernimmt Grundreinigungen in Lübeck für Gewerbe, Einrichtungen und Wohnungen.",
     },
     scope: {
       title: "Was gehört zur Grundreinigung?",
@@ -97,10 +97,10 @@ export const sonderPages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was gehört zu einer professionellen Bodenreinigung?",
       text:
-        "Eine professionelle Bodenreinigung entfernt Schmutz und alte Pflegefilme mit einem Verfahren, das zum Belag passt – etwa Scheuersaugen bei Fliesen, Nassreinigung bei Linoleum oder Sprühextraktion bei Teppich. Danach wird der Boden nach Herstellervorgabe gepflegt. Die TopClean Gebäudeservice GmbH reinigt Böden in Lübeck für Gewerbe, Einrichtungen und Wohnanlagen.",
+        "Eine professionelle Bodenreinigung entfernt Schmutz und alte Pflegefilme mit einem Verfahren, das zum Belag passt – etwa Scheuersaugen bei Fliesen, Nassreinigung bei Linoleum oder Sprühextraktion bei Teppich. Danach wird der Boden nach Herstellervorgabe gepflegt. Die Top Clean Gebäudeservice GmbH reinigt Böden in Lübeck für Gewerbe, Einrichtungen und Wohnanlagen.",
     },
     scope: {
-      title: "Welche Böden reinigt die TopClean Gebäudeservice GmbH?",
+      title: "Welche Böden reinigt die Top Clean Gebäudeservice GmbH?",
       points: [
         "Fliesen und Feinsteinzeug",
         "Linoleum, PVC und Vinyl",
@@ -165,7 +165,7 @@ export const sonderPages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was ist eine Bauendreinigung?",
       text:
-        "Die Bauendreinigung ist die Reinigung nach Abschluss der Bauarbeiten: Sie entfernt Baustaub, Kleber-, Farb- und Mörtelreste von Böden, Fenstern, Türen und Sanitärobjekten, damit ein Objekt übergeben oder bezogen werden kann. Die TopClean Gebäudeservice GmbH übernimmt Bauendreinigungen in Lübeck für Bauträger, Handwerksbetriebe und Eigentümer. Den Termin stimmen wir mit dem Bauzeitenplan ab.",
+        "Die Bauendreinigung ist die Reinigung nach Abschluss der Bauarbeiten: Sie entfernt Baustaub, Kleber-, Farb- und Mörtelreste von Böden, Fenstern, Türen und Sanitärobjekten, damit ein Objekt übergeben oder bezogen werden kann. Die Top Clean Gebäudeservice GmbH übernimmt Bauendreinigungen in Lübeck für Bauträger, Handwerksbetriebe und Eigentümer. Den Termin stimmen wir mit dem Bauzeitenplan ab.",
     },
     scope: {
       title: "Was gehört zur Bauendreinigung?",
@@ -234,7 +234,7 @@ export const sonderPages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was umfasst die Reinigung im Privathaushalt?",
       text:
-        "Die Reinigung im Privathaushalt umfasst Böden, Bad, Küche, Staubwischen und auf Wunsch Fenster – regelmäßig oder als einmaliger Termin. Die TopClean Gebäudeservice GmbH reinigt Wohnungen und Häuser in Lübeck und Umgebung mit Rechnung. 20 Prozent der Arbeitskosten, höchstens 4.000 Euro im Jahr, können nach § 35a EStG als haushaltsnahe Dienstleistung von der Steuer abgezogen werden.",
+        "Die Reinigung im Privathaushalt umfasst Böden, Bad, Küche, Staubwischen und auf Wunsch Fenster – regelmäßig oder als einmaliger Termin. Die Top Clean Gebäudeservice GmbH reinigt Wohnungen und Häuser in Lübeck und Umgebung mit Rechnung. 20 Prozent der Arbeitskosten, höchstens 4.000 Euro im Jahr, können nach § 35a EStG als haushaltsnahe Dienstleistung von der Steuer abgezogen werden.",
     },
     scope: {
       title: "Was wird im Haushalt gereinigt?",
@@ -303,7 +303,7 @@ export const sonderPages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was gehört zur Endreinigung einer Ferienwohnung?",
       text:
-        "Zur Endreinigung einer Ferienwohnung gehören Küche, Bad, Böden und Oberflächen, das Beziehen der Betten und eine Kontrolle der Ausstattung vor dem nächsten Gast. Die TopClean Gebäudeservice GmbH übernimmt den Wechselservice an der Lübecker Bucht – in Travemünde, Timmendorfer Strand und Scharbeutz – sowie nach Prüfung in Hamburg. Wäsche, Schlüssel und Checkliste regeln wir je Objekt.",
+        "Zur Endreinigung einer Ferienwohnung gehören Küche, Bad, Böden und Oberflächen, das Beziehen der Betten und eine Kontrolle der Ausstattung vor dem nächsten Gast. Die Top Clean Gebäudeservice GmbH übernimmt den Wechselservice an der Lübecker Bucht – in Travemünde, Timmendorfer Strand und Scharbeutz – sowie nach Prüfung in Hamburg. Wäsche, Schlüssel und Checkliste regeln wir je Objekt.",
     },
     scope: {
       title: "Was wird beim Wechsel erledigt?",
@@ -374,7 +374,7 @@ export const sonderPages: Record<string, ServicePageContent> = {
     answer: {
       question: "Wer reinigt Ferienwohnungen in Timmendorfer Strand und Travemünde?",
       text:
-        "Die TopClean Gebäudeservice GmbH aus Lübeck übernimmt die Endreinigung und den Wechselservice für Ferienwohnungen in Travemünde, Timmendorfer Strand, Niendorf und Scharbeutz. Gereinigt werden Küche, Bad, Böden und Oberflächen, die Betten werden bezogen und die Ausstattung kontrolliert. Die Touren planen wir nach Belegungsplan und Lage der Objekte.",
+        "Die Top Clean Gebäudeservice GmbH aus Lübeck übernimmt die Endreinigung und den Wechselservice für Ferienwohnungen in Travemünde, Timmendorfer Strand, Niendorf und Scharbeutz. Gereinigt werden Küche, Bad, Böden und Oberflächen, die Betten werden bezogen und die Ausstattung kontrolliert. Die Touren planen wir nach Belegungsplan und Lage der Objekte.",
     },
     scope: {
       title: "Was übernimmt der Wechselservice an der Ostsee?",
@@ -443,9 +443,9 @@ export const sonderPages: Record<string, ServicePageContent> = {
     lead:
       "Hamburg ist ein Erweiterungsgebiet für unseren Wechselservice. Ob ein Auftrag passt, klären wir anhand der Objekte und Abläufe.",
     answer: {
-      question: "Reinigt die TopClean Gebäudeservice GmbH auch Ferienwohnungen in Hamburg?",
+      question: "Reinigt die Top Clean Gebäudeservice GmbH auch Ferienwohnungen in Hamburg?",
       text:
-        "Ja, nach individueller Prüfung. Die TopClean Gebäudeservice GmbH sitzt in Lübeck und übernimmt in Hamburg die Endreinigung von Ferienwohnungen, wenn Lage, Anzahl der Einheiten und Wechselrhythmus eine verlässliche Planung zulassen. Eine Anfrage ist noch keine Zusage – wir prüfen jedes Objekt vorher.",
+        "Ja, nach individueller Prüfung. Die Top Clean Gebäudeservice GmbH sitzt in Lübeck und übernimmt in Hamburg die Endreinigung von Ferienwohnungen, wenn Lage, Anzahl der Einheiten und Wechselrhythmus eine verlässliche Planung zulassen. Eine Anfrage ist noch keine Zusage – wir prüfen jedes Objekt vorher.",
     },
     scope: {
       title: "Was gehört zum Wechselservice in Hamburg?",

@@ -12,7 +12,7 @@ import { mailHref, phoneHref, serviceGroups, site, whatsappHref } from "@/lib/si
 
 const title = "Gebäudereinigung & Winterdienst in Lübeck";
 const description =
-  "TopClean Gebäudeservice GmbH: familiengeführte Reinigungsfirma in Lübeck für Treppenhaus, Winterdienst, Gebäude- und Unterhaltsreinigung. Anfragen.";
+  "Top Clean Gebäudeservice GmbH: familiengeführte Reinigungsfirma in Lübeck für Treppenhaus, Winterdienst, Gebäude- und Unterhaltsreinigung. Anfragen.";
 
 export const metadata: Metadata = {
   title: { absolute: `${title} | ${site.name}` },
@@ -87,14 +87,14 @@ const referencePairs = [
 
 const homeFaq = [
   {
-    question: "Welche Reinigungsleistungen bietet die TopClean Gebäudeservice GmbH in Lübeck an?",
+    question: "Welche Reinigungsleistungen bietet die Top Clean Gebäudeservice GmbH in Lübeck an?",
     answer:
       "Treppenhausreinigung, Winterdienst, Hausmeisterservice und Glasreinigung für Wohnimmobilien; Unterhalts-, Büro-, Praxis-, Kita-, Schul-, Hotel- und Fitnessstudio-Reinigung für Unternehmen und Einrichtungen; dazu Grund-, Boden- und Bauendreinigung, Privathaushalt- und Ferienwohnungsreinigung.",
   },
   {
-    question: "Für wen arbeitet die TopClean Gebäudeservice GmbH?",
+    question: "Für wen arbeitet die Top Clean Gebäudeservice GmbH?",
     answer:
-      "Die TopClean Gebäudeservice GmbH ist ein familiengeführter Betrieb aus Lübeck. Wir arbeiten für Hausverwaltungen, WEGs, Wohnungsunternehmen und Vermieter, für Unternehmen, Praxen, Kitas, Schulen und Hotels, für Privathaushalte sowie für Ferienvermieter und Agenturen an der Ostsee.",
+      "Die Top Clean Gebäudeservice GmbH ist ein familiengeführter Betrieb aus Lübeck. Wir arbeiten für Hausverwaltungen, WEGs, Wohnungsunternehmen und Vermieter, für Unternehmen, Praxen, Kitas, Schulen und Hotels, für Privathaushalte sowie für Ferienvermieter und Agenturen an der Ostsee.",
   },
   {
     question: "Wann sollte der Winterdienst beauftragt werden?",
@@ -102,7 +102,7 @@ const homeFaq = [
       "Am besten im Herbst, vor den ersten Frostnächten. Dann stehen Flächen, Prioritäten und die schriftliche Übertragung der Räum- und Streupflicht fest, bevor es glatt wird.",
   },
   {
-    question: "In welchen Orten ist die TopClean Gebäudeservice GmbH im Einsatz?",
+    question: "In welchen Orten ist die Top Clean Gebäudeservice GmbH im Einsatz?",
     answer:
       "In Lübeck und Umgebung: Bad Schwartau, Stockelsdorf, Ratekau, Travemünde, Timmendorfer Strand, Scharbeutz sowie Reinfeld, Groß Grönau, Krummesse und Lüdersdorf nach Absprache. Ferienwohnungen betreuen wir zusätzlich in Hamburg.",
   },
@@ -303,7 +303,7 @@ export default function Home() {
             Wechselreinigung für Vermieter und Agenturen in Travemünde, Timmendorfer Strand, Scharbeutz und Hamburg –
             abgestimmt auf Check-out, Check-in und Zugänge.
           </p>
-          <ul className="holiday-points">
+          <ul className="holiday-points" data-reveal="stagger">
             {["Wechseltermine", "Zugänge", "Umfang je Objekt"].map((point) => (
               <li key={point}>
                 <Check aria-hidden size={18} strokeWidth={2} />
@@ -374,7 +374,7 @@ export default function Home() {
             <p className="contact-lead">
               Schreiben Sie uns kurz, worum es geht. Wir melden uns und stimmen Umfang und Termin mit Ihnen ab.
             </p>
-            <dl className="contact-details">
+            <dl className="contact-details" data-reveal="stagger">
               <div>
                 <dt>Telefon / WhatsApp</dt>
                 <dd>
@@ -394,7 +394,7 @@ export default function Home() {
             </dl>
           </div>
 
-          <div className="contact-form-panel">
+          <div className="contact-form-panel" data-reveal="rise">
             <ContactForm />
           </div>
         </div>

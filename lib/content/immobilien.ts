@@ -14,9 +14,9 @@ export const immobilienPages: Record<string, ServicePageContent> = {
     lead:
       "Ein Ansprechpartner für mehrere Objekte: Treppenhausreinigung, Winterdienst, Hausmeisterservice und Glasreinigung – je Haus abgestimmt, gemeinsam geplant.",
     answer: {
-      question: "Was übernimmt die TopClean Gebäudeservice GmbH für Hausverwaltungen?",
+      question: "Was übernimmt die Top Clean Gebäudeservice GmbH für Hausverwaltungen?",
       text:
-        "Die TopClean Gebäudeservice GmbH übernimmt für Hausverwaltungen, WEGs und Wohnungsunternehmen in Lübeck die laufende Objektbetreuung: Treppenhausreinigung, Winterdienst, Hausmeisterservice und Glasreinigung. Umfang und Intervall werden je Objekt festgelegt, die Abstimmung läuft über eine feste Ansprechperson. Einzelne Häuser und ganze Bestände lassen sich gemeinsam anfragen.",
+        "Die Top Clean Gebäudeservice GmbH übernimmt für Hausverwaltungen, WEGs und Wohnungsunternehmen in Lübeck die laufende Objektbetreuung: Treppenhausreinigung, Winterdienst, Hausmeisterservice und Glasreinigung. Umfang und Intervall werden je Objekt festgelegt, die Abstimmung läuft über eine feste Ansprechperson. Einzelne Häuser und ganze Bestände lassen sich gemeinsam anfragen.",
     },
     scope: {
       title: "Welche Leistungen gehören zum Objektservice?",
@@ -59,7 +59,7 @@ export const immobilienPages: Record<string, ServicePageContent> = {
     locations: standardLocations,
     faq: [
       {
-        question: "Welche Leistungen können Hausverwaltungen bei der TopClean Gebäudeservice GmbH beauftragen?",
+        question: "Welche Leistungen können Hausverwaltungen bei der Top Clean Gebäudeservice GmbH beauftragen?",
         answer:
           "Treppenhausreinigung, Winterdienst, Hausmeisterservice, Glas- und Fensterreinigung sowie Grund- und Sonderreinigungen. Die Leistungen lassen sich einzeln oder kombiniert je Objekt beauftragen.",
       },
@@ -79,7 +79,7 @@ export const immobilienPages: Record<string, ServicePageContent> = {
           "Das hängt von Umfang und Saison ab. Nach Objektaufnahme und Angebot stimmen wir einen Starttermin ab. Den Winterdienst sollten Sie im Herbst anfragen, damit der Einsatzplan vor dem ersten Frost steht.",
       },
       {
-        question: "In welchen Orten betreut die TopClean Gebäudeservice GmbH Immobilien?",
+        question: "In welchen Orten betreut die Top Clean Gebäudeservice GmbH Immobilien?",
         answer:
           "In ganz Lübeck sowie in Bad Schwartau, Stockelsdorf, Ratekau, Travemünde, Timmendorfer Strand und Scharbeutz. Reinfeld, Groß Grönau, Krummesse und Lüdersdorf nach Absprache.",
       },
@@ -105,7 +105,7 @@ export const immobilienPages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was umfasst die Treppenhausreinigung in Lübeck?",
       text:
-        "Die Treppenhausreinigung umfasst das Kehren und Wischen von Stufen, Podesten und Fluren, das Abwischen von Geländern, Handläufen und Lichtschaltern sowie die Reinigung von Eingang und Briefkastenanlage. Die TopClean Gebäudeservice GmbH reinigt Treppenhäuser in Lübeck und Umgebung wöchentlich, vierzehntäglich oder im vereinbarten Rhythmus. Die Kosten sind nach § 2 Nr. 9 BetrKV in der Regel auf die Mieter umlegbar.",
+        "Die Treppenhausreinigung umfasst das Kehren und Wischen von Stufen, Podesten und Fluren, das Abwischen von Geländern, Handläufen und Lichtschaltern sowie die Reinigung von Eingang und Briefkastenanlage. Die Top Clean Gebäudeservice GmbH reinigt Treppenhäuser in Lübeck und Umgebung wöchentlich, vierzehntäglich oder im vereinbarten Rhythmus. Die Kosten sind nach § 2 Nr. 9 BetrKV in der Regel auf die Mieter umlegbar.",
     },
     scope: {
       title: "Was wird bei der Treppenhausreinigung gereinigt?",
@@ -210,7 +210,7 @@ export const immobilienPages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was leistet ein Winterdienst in Lübeck?",
       text:
-        "Ein Winterdienst übernimmt für Eigentümer und Verwaltungen das Räumen von Schnee und das Streuen bei Glätte auf Gehwegen, Hauszugängen und Zufahrten. In Lübeck müssen Anlieger nachts gefallenen Schnee werktags bis 7 Uhr und an Sonn- und Feiertagen bis 9 Uhr beseitigen, die Pflicht endet um 20 Uhr. Die TopClean Gebäudeservice GmbH übernimmt diese Pflicht vertraglich – mit festgelegten Flächen je Objekt.",
+        "Ein Winterdienst übernimmt für Eigentümer und Verwaltungen das Räumen von Schnee und das Streuen bei Glätte auf Gehwegen, Hauszugängen und Zufahrten. In Lübeck müssen Anlieger nachts gefallenen Schnee werktags bis 7 Uhr und an Sonn- und Feiertagen bis 9 Uhr beseitigen, die Pflicht endet um 20 Uhr. Die Top Clean Gebäudeservice GmbH übernimmt diese Pflicht vertraglich – mit festgelegten Flächen je Objekt.",
     },
     scope: {
       title: "Welche Flächen übernimmt der Winterdienst?",
@@ -283,7 +283,7 @@ export const immobilienPages: Record<string, ServicePageContent> = {
           "Im Herbst, bevor die ersten Frostnächte kommen. Dann können Flächen und Prioritäten in Ruhe aufgenommen werden und der Einsatzplan steht, wenn es glatt wird.",
       },
       {
-        question: "Welche Angaben braucht die TopClean Gebäudeservice GmbH für ein Angebot?",
+        question: "Welche Angaben braucht die Top Clean Gebäudeservice GmbH für ein Angebot?",
         answer:
           "Objektadresse, die zu betreuenden Wege und Zufahrten (gern mit Fotos oder Lageplan) und gewünschte Prioritäten. Bei mehreren Objekten hilft eine Liste.",
       },
@@ -313,7 +313,7 @@ export const immobilienPages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was macht ein Hausmeisterservice?",
       text:
-        "Ein Hausmeisterservice betreut ein Gebäude regelmäßig vor Ort: Er kontrolliert Allgemeinflächen, pflegt Außenanlagen, kümmert sich um Mülltonnen-Standplätze und meldet Schäden an die Verwaltung. Die TopClean Gebäudeservice GmbH übernimmt diese Aufgaben in Lübeck und Umgebung nach einem schriftlich vereinbarten Leistungsumfang. Auf Wunsch kombiniert mit Treppenhausreinigung und Winterdienst.",
+        "Ein Hausmeisterservice betreut ein Gebäude regelmäßig vor Ort: Er kontrolliert Allgemeinflächen, pflegt Außenanlagen, kümmert sich um Mülltonnen-Standplätze und meldet Schäden an die Verwaltung. Die Top Clean Gebäudeservice GmbH übernimmt diese Aufgaben in Lübeck und Umgebung nach einem schriftlich vereinbarten Leistungsumfang. Auf Wunsch kombiniert mit Treppenhausreinigung und Winterdienst.",
     },
     scope: {
       title: "Welche Aufgaben übernimmt der Hausmeisterservice?",
@@ -400,7 +400,7 @@ export const immobilienPages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was gehört zur Fensterreinigung durch eine Reinigungsfirma?",
       text:
-        "Zur professionellen Fensterreinigung gehören die Glasflächen innen und außen und nach Vereinbarung Rahmen, Falze und Fensterbänke. Die TopClean Gebäudeservice GmbH reinigt Fenster und Glasflächen in Lübeck für Büros, Praxen, Ladenlokale und Wohnanlagen – als Einzeltermin oder im festen Intervall. Umfang und Erreichbarkeit klären wir vor dem Termin.",
+        "Zur professionellen Fensterreinigung gehören die Glasflächen innen und außen und nach Vereinbarung Rahmen, Falze und Fensterbänke. Die Top Clean Gebäudeservice GmbH reinigt Fenster und Glasflächen in Lübeck für Büros, Praxen, Ladenlokale und Wohnanlagen – als Einzeltermin oder im festen Intervall. Umfang und Erreichbarkeit klären wir vor dem Termin.",
     },
     scope: {
       title: "Was wird bei der Glasreinigung gereinigt?",

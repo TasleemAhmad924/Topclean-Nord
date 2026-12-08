@@ -3,6 +3,7 @@ import { Geist } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
+import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
 import { ScrollEffects } from "@/components/motion/ScrollEffects";
 import Script from "next/script";
 import { CookieConsent } from "@/components/CookieConsent";
@@ -67,7 +68,7 @@ function businessSchema() {
         "@id": businessId,
         name: site.name,
         // Spellings used on Google Maps and the former website, so search engines and AI tools match them to this business.
-        alternateName: [site.shortName, "TopClean Gebäudeservice", "Top Clean Gebäudeservice GmbH", "TopClean Nord"],
+        alternateName: [site.shortName, "Top Clean Gebäudeservice", "TopClean Gebäudeservice GmbH", "TopClean", "TopClean Nord"],
         legalName: site.legalName,
         ...(site.vatId ? { vatID: site.vatId } : {}),
         description: site.entityDescription,
@@ -155,6 +156,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="inhalt" className="flex-1">{children}</main>
         <Footer />
         <MobileActionBar />
+        <WhatsAppButton />
         <ScrollEffects />
         {ccm19ScriptUrl && <AnalyticsEvents />}
         {!ccm19ScriptUrl && <CookieConsent />}

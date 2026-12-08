@@ -17,7 +17,7 @@ export function TrustFacts() {
   if (facts.length < 2) return null;
 
   return (
-    <section className="trust-facts page-width" aria-label="Über die TopClean Gebäudeservice GmbH">
+    <section className="trust-facts page-width" aria-label="Über die Top Clean Gebäudeservice GmbH">
       <dl>
         {facts.map((fact) => (
           <div key={fact.term}>

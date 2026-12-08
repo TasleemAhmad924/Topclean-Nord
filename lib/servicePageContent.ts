@@ -60,7 +60,7 @@ export interface ServicePageContent {
   title: string;
   /** H1 with soft hyphens for display; falls back to `title`. */
   displayTitle?: string;
-  /** ≤ 44 characters – the layout appends " | TopClean Gebäudeservice GmbH". */
+  /** ≤ 44 characters – the layout appends " | Top Clean Gebäudeservice GmbH". */
   metaTitle: string;
   /** ≤ 155 characters, ends with a call to action. */
   metaDescription: string;

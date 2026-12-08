@@ -9,10 +9,10 @@
  */
 export const site = {
   /** Brand name used everywhere (Website, Google-Profil, Verzeichnisse). */
-  name: "TopClean Gebäudeservice GmbH",
-  shortName: "TopClean",
-  /** Firmierung laut Handelsregister. TODO: exakte Schreibweise mit dem Registerauszug abgleichen. */
-  legalName: "TopClean Gebäudeservice GmbH",
+  name: "Top Clean Gebäudeservice GmbH",
+  shortName: "Top Clean",
+  /** Firmierung laut Handelsregister (vom Kunden bestätigt, Dezember 2026). */
+  legalName: "Top Clean Gebäudeservice GmbH",
   legalForm: "GmbH",
   /** Geschäftsführer (vertretungsberechtigt). TODO: mit Handelsregister abgleichen. */
   owner: "Alparslan Berat Kücük",
@@ -20,8 +20,8 @@ export const site = {
   /** TODO: Registergericht und HRB-Nummer – Pflichtangabe im Impressum einer GmbH. */
   registerCourt: null as null | string,
   registerNumber: null as null | string,
-  /** TODO: Umsatzsteuer-Identifikationsnummer (falls vorhanden). */
-  vatId: null as null | string,
+  /** Umsatzsteuer-Identifikationsnummer (vom Kunden bestätigt). */
+  vatId: "DE466059168" as null | string,
   url: "https://www.topcleannord.de",
   /** Short description for meta tags and the footer. */
   description:
@@ -32,7 +32,7 @@ export const site = {
    * Keep it identical in Google-Profil, Bing Places and directory listings.
    */
   entityDescription:
-    "TopClean Gebäudeservice GmbH ist ein familiengeführter Reinigungs- und Objektdienstleister mit Sitz in Lübeck (Krempelsdorfer Allee 70). Das Unternehmen übernimmt Gebäude-, Unterhalts- und Treppenhausreinigung, Winterdienst, Hausmeisterservice sowie Sonder- und Ferienwohnungsreinigung für Hausverwaltungen, Unternehmen, Einrichtungen und Privatkunden in Lübeck und Umgebung.",
+    "Top Clean Gebäudeservice GmbH ist ein familiengeführter Reinigungs- und Objektdienstleister mit Sitz in Lübeck (Krempelsdorfer Allee 70). Das Unternehmen übernimmt Gebäude-, Unterhalts- und Treppenhausreinigung, Winterdienst, Hausmeisterservice sowie Sonder- und Ferienwohnungsreinigung für Hausverwaltungen, Unternehmen, Einrichtungen und Privatkunden in Lübeck und Umgebung.",
   address: {
     street: "Krempelsdorfer Allee 70",
     postalCode: "23556",
@@ -66,7 +66,7 @@ export const site = {
    * matching entries help search engines tie the listings to this site.
    */
   sameAs: [
-    // Google-Unternehmensprofil (dort noch als „Top Clean Gebäudeservice GmbH“ geführt)
+    // Google-Unternehmensprofil
     "https://maps.google.com/?cid=4013118099879644503",
   ] as string[],
 } as const;

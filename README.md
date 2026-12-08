@@ -1,6 +1,6 @@
-# TopClean Gebäudeservice GmbH
+# Top Clean Gebäudeservice GmbH
 
-The TopClean Gebäudeservice GmbH website uses Next.js, React, TypeScript and Tailwind CSS.
+The Top Clean Gebäudeservice GmbH website uses Next.js, React, TypeScript and Tailwind CSS.
 
 ## Local development
 

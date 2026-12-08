@@ -4,7 +4,7 @@ import { jsonLd } from "@/lib/schema";
 import { businessId, mailHref, phoneHref, site, whatsappHref } from "@/lib/site";
 
 const description =
-  "Kontakt zur TopClean Gebäudeservice GmbH, Krempelsdorfer Allee 70, Lübeck: Telefon +49 176 23483923, WhatsApp oder Formular. Angebot anfordern.";
+  "Kontakt zur Top Clean Gebäudeservice GmbH, Krempelsdorfer Allee 70, Lübeck: Telefon +49 176 23483923, WhatsApp oder Formular. Angebot anfordern.";
 
 export const metadata: Metadata = {
   title: "Kontakt & Angebot – Reinigung Lübeck",

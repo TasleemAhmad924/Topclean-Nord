@@ -6,7 +6,7 @@ import { jsonLd } from "@/lib/schema";
 import { businessId, contentUpdated, formatDateDe, serviceAreaTowns, site } from "@/lib/site";
 
 const description =
-  "TopClean Gebäudeservice GmbH: familiengeführter Reinigungs- und Objektdienstleister aus Lübeck. Wer wir sind, wie wir arbeiten und wofür wir stehen.";
+  "Top Clean Gebäudeservice GmbH: familiengeführter Reinigungs- und Objektdienstleister aus Lübeck. Wer wir sind, wie wir arbeiten und wofür wir stehen.";
 
 export const metadata: Metadata = {
   title: "Über uns – Reinigungsfirma aus Lübeck",
@@ -33,7 +33,7 @@ export default function AboutPage() {
     <div className="content-page page-width">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <header className="content-head">
-        <h1>Über die TopClean Gebäudeservice GmbH aus Lübeck</h1>
+        <h1>Über die Top Clean Gebäudeservice GmbH aus Lübeck</h1>
         <p className="page-updated">
           Zuletzt aktualisiert: <time dateTime={contentUpdated}>{formatDateDe(contentUpdated)}</time>
         </p>
@@ -42,7 +42,7 @@ export default function AboutPage() {
 
       <div className="content-body">
         <section>
-          <h2>Wer steht hinter der TopClean Gebäudeservice GmbH?</h2>
+          <h2>Wer steht hinter der Top Clean Gebäudeservice GmbH?</h2>
           <p>
             {site.name} ist ein familiengeführtes Unternehmen in der Rechtsform einer GmbH. {site.ownerRole} ist {site.owner}. Der Firmensitz liegt in der{" "}
             {site.address.street} in {site.address.postalCode} {site.address.city}. Von hier aus betreuen wir

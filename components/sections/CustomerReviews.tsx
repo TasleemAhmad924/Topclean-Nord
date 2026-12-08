@@ -69,7 +69,7 @@ function FallbackReview() {
             {review.service}
           </p>
         </div>
-        <figure className="review-quote">
+        <figure className="review-quote" data-reveal="rise">
           <blockquote>„{review.quote}“</blockquote>
           <figcaption>
             {review.author} <span aria-hidden>·</span> {review.location}

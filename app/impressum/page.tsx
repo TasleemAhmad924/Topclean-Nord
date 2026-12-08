@@ -9,36 +9,46 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-/* TODO: Für eine GmbH Pflicht: Registergericht + HRB-Nummer (lib/site.ts). USt-IdNr. falls vorhanden. Vor Livegang juristisch prüfen lassen. */
+/*
+ * Wording supplied by the client (December 2026).
+ * The contact block is required by § 5 Abs. 1 Nr. 2 DDG (e-mail and a fast way to get in touch),
+ * so it stays even though the supplied text has none.
+ * TODO: Registergericht + HRB-Nummer in lib/site.ts once known (Pflichtangabe einer GmbH).
+ */
+
 export default function ImprintPage() {
   return (
     <div className="content-page page-width">
       <header className="content-head">
         <h1>Impressum</h1>
-        <p className="page-updated">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+        <p className="page-updated">Angaben gemäß § 5 DDG</p>
       </header>
       <div className="content-body legal">
         <section>
-          <h2>Diensteanbieter</h2>
           <p>
             {site.legalName}
             <br />
             {site.address.street}
             <br />
             {site.address.postalCode} {site.address.city}
+          </p>
+          <p>
+            <strong>Vertreten durch:</strong>
             <br />
-            Deutschland
+            {site.owner}
           </p>
         </section>
         <section>
-          <h2>Vertreten durch</h2>
+          <h2>Kontakt</h2>
           <p>
-            {site.ownerRole}: {site.owner}
+            Telefon: <a href={phoneHref}>{site.phoneDisplay}</a>
+            <br />
+            E-Mail: <a href={mailHref}>{site.email}</a>
           </p>
         </section>
         {(site.registerCourt || site.registerNumber || site.vatId) && (
           <section>
-            <h2>Registereintrag und Umsatzsteuer</h2>
+            <h2>{site.registerNumber ? "Registereintrag und Umsatzsteuer" : "Umsatzsteuer-ID"}</h2>
             <p>
               {site.registerCourt && site.registerNumber && (
                 <>
@@ -55,66 +65,52 @@ export default function ImprintPage() {
           </section>
         )}
         <section>
-          <h2>Kontakt</h2>
+          <h2>Verbraucherstreitbeilegung / Universalschlichtungsstelle</h2>
           <p>
-            Telefon: <a href={phoneHref}>{site.phoneDisplay}</a>
-            <br />
-            E-Mail: <a href={mailHref}>{site.email}</a>
-            <br />
-            Internet: {site.url}
+            Wir nehmen nicht an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teil und sind dazu
+            auch nicht verpflichtet.
           </p>
         </section>
         <section>
-          <h2>Berufsrechtliche Angaben</h2>
+          <h2>Datenschutzerklärung</h2>
           <p>
-            Zuständige Aufsichtsbehörde nach der Gewerbeordnung (GewO) ist die für den Geschäftssitz zuständige
-            Gewerbebehörde der Hansestadt Lübeck. Es gelten die Regelungen der Gewerbeordnung, einsehbar unter
-            www.gesetze-im-internet.de.
+            Unter dem folgenden Link finden Sie unsere <Link href="/datenschutz">Datenschutzerklärung</Link>.
           </p>
         </section>
         <section>
-          <h2>Domain und Hosting</h2>
+          <h2>Haftungsausschluss</h2>
+          <h3>Haftung für Inhalte</h3>
           <p>
-            Die Domain topcleannord.de ist bei der Strato AG, Pascalstraße 10, 10587 Berlin, registriert. Die Website
-            wird über die Plattform Vercel (Vercel Inc., USA) bereitgestellt. Einzelheiten finden Sie in der{" "}
-            <Link href="/datenschutz">Datenschutzerklärung</Link>.
+            Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und
+            Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäß § 7
+            Abs.1 DDG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis
+            10 DDG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde
+            Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+            Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen
+            bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer
+            konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese
+            Inhalte umgehend entfernen.
           </p>
-        </section>
-        <section>
-          <h2>Verbraucherstreitbeilegung</h2>
+          <h3>Haftung für Links</h3>
           <p>
-            Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
-            Verbraucherschlichtungsstelle im Sinne des Verbraucherstreitbeilegungsgesetzes (VSBG) teilzunehmen,
-            sofern nicht gesetzlich etwas anderes vorgeschrieben ist.
+            Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben.
+            Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten
+            Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten
+            wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum
+            Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist
+            jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von
+            Rechtsverletzungen werden wir derartige Links umgehend entfernen.
           </p>
-        </section>
-        <section>
-          <h2>Haftung für Inhalte</h2>
+          <h3>Urheberrecht</h3>
           <p>
-            Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen
-            verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu
-            überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen
-            zur Entfernung oder Sperrung von Informationen nach den allgemeinen Gesetzen bleiben unberührt. Eine Haftung
-            ist erst ab Kenntnis einer konkreten Rechtsverletzung möglich. Entsprechende Inhalte entfernen wir umgehend.
-          </p>
-        </section>
-        <section>
-          <h2>Haftung für Links</h2>
-          <p>
-            Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für
-            diese Inhalte ist stets der jeweilige Anbieter verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt
-            der Verlinkung auf mögliche Rechtsverstöße überprüft. Bei Bekanntwerden von Rechtsverletzungen entfernen
-            wir derartige Links umgehend.
-          </p>
-        </section>
-        <section>
-          <h2>Urheberrecht</h2>
-          <p>
-            Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen
-            Urheberrecht. Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen
-            des Urheberrechts bedürfen der schriftlichen Zustimmung. Soweit Inhalte nicht vom Betreiber erstellt
-            wurden, werden die Urheberrechte Dritter beachtet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung
-            aufmerksam werden, bitten wir um einen Hinweis.
+            Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen
+            Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der
+            Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.
+            Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit
+            die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet.
+            Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine
+            Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von
+            Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.
           </p>
         </section>
       </div>

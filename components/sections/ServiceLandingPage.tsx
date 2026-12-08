@@ -103,15 +103,15 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
 
       <section className="service-overview page-width" aria-labelledby="service-answer-title">
         <h2 id="service-answer-title" data-reveal="head">{page.answer.question}</h2>
-        <p className="service-overview-copy">{page.answer.text}</p>
+        <p className="service-overview-copy" data-reveal="rise">{page.answer.text}</p>
       </section>
 
       <div className="service-scope">
         <section className="service-scope-item page-width">
-          <h2>{page.scope.title}</h2>
+          <h2 data-reveal="head">{page.scope.title}</h2>
           <div className="service-scope-copy">
-            {page.scope.intro && <p>{page.scope.intro}</p>}
-            <ul>
+            {page.scope.intro && <p data-reveal="rise">{page.scope.intro}</p>}
+            <ul data-reveal="stagger">
               {page.scope.points.map((point) => <li key={point}>{point}</li>)}
             </ul>
           </div>
@@ -143,9 +143,9 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
 
       <div className="service-scope">
         <section className="service-scope-item page-width">
-          <h2>Für wen ist das Angebot gedacht?</h2>
+          <h2 data-reveal="head">Für wen ist das Angebot gedacht?</h2>
           <div className="service-scope-copy">
-            <ul>
+            <ul data-reveal="stagger">
               {page.audiences.map((audience) => <li key={audience}>{audience}</li>)}
             </ul>
           </div>
@@ -153,11 +153,11 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
 
         {page.sections.map((section) => (
           <section className="service-scope-item page-width" key={section.title}>
-            <h2>{section.title}</h2>
+            <h2 data-reveal="head">{section.title}</h2>
             <div className="service-scope-copy">
-              <p>{section.body}</p>
+              <p data-reveal="rise">{section.body}</p>
               {section.points && (
-                <ul>
+                <ul data-reveal="stagger">
                   {section.points.map((point) => <li key={point}>{point}</li>)}
                 </ul>
               )}
@@ -165,23 +165,23 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
           </section>
         ))}
 
-        <section className="service-scope-item page-width">
-          <h2>Wie läuft die Beauftragung ab?</h2>
+        <section className="service-scope-item service-scope-steps page-width">
+          <h2 data-reveal="head">Wie läuft die Beauftragung ab?</h2>
           <div className="service-scope-copy">
-            <ol className="service-steps">
+            <ol className="service-steps" data-reveal="stagger">
               {process.map((step) => <li key={step}>{step}</li>)}
             </ol>
           </div>
         </section>
 
         <section className="service-scope-item page-width">
-          <h2>Wovon hängt der Preis ab?</h2>
+          <h2 data-reveal="head">Wovon hängt der Preis ab?</h2>
           <div className="service-scope-copy">
-            <p>
+            <p data-reveal="rise">
               Pauschalpreise ohne Kenntnis des Objekts wären nicht seriös. Sie erhalten ein Angebot nach Objektaufnahme
               – es richtet sich vor allem nach diesen Punkten:
             </p>
-            <ul>
+            <ul data-reveal="stagger">
               {page.priceFactors.map((factor) => <li key={factor}>{factor}</li>)}
             </ul>
           </div>
@@ -189,8 +189,8 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
       </div>
 
       <section className="service-area page-width" aria-labelledby="service-area-heading">
-        <h2 id="service-area-heading" data-reveal="head">Wo ist die TopClean Gebäudeservice GmbH im Einsatz?</h2>
-        <ul>
+        <h2 id="service-area-heading" data-reveal="head">Wo ist die Top Clean Gebäudeservice GmbH im Einsatz?</h2>
+        <ul data-reveal="stagger">
           {page.locations.map((location) => <li key={location}>{location}</li>)}
         </ul>
       </section>
@@ -224,7 +224,7 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
         <div className="service-page-related-heading">
           <h2 id="related-heading" data-reveal="head">Passt dazu.</h2>
         </div>
-        <ul>
+        <ul data-reveal="stagger">
           {page.related.map((related) => (
             <li key={related.href}>
               <Link href={related.href}>

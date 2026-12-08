@@ -23,6 +23,13 @@ export function ScrollEffects() {
       { rootMargin: "0px 0px -10% 0px" },
     );
 
+    // Content pages are plain prose markup; their sections get the same soft rise.
+    document
+      .querySelectorAll<HTMLElement>(".content-body:not(.legal) > section, .services-overview, .content-page > .guide-list")
+      .forEach((element) => {
+        element.dataset.reveal ??= "rise";
+      });
+
     document.querySelectorAll<HTMLElement>("[data-reveal]").forEach((element) => {
       const rect = element.getBoundingClientRect();
       if (rect.top < window.innerHeight * 0.9) return;
