@@ -9,14 +9,17 @@ import type { StoryPanel } from "@/lib/servicePageContent";
 export function PropertyStory({
   panels,
   headingId,
+  lead = "Treppenhausreinigung, Winterdienst, Hausmeisterservice und Glasreinigung – für ein einzelnes Haus oder einen ganzen Wohnungsbestand.",
   cta,
 }: {
   panels: StoryPanel[];
   headingId: string;
+  lead?: string;
   cta?: { label: string; href: string };
 }) {
   const [active, setActive] = useState(0);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const hoverTimer = useRef<number | undefined>(undefined);
   const baseId = useId();
 
   function select(index: number, focus = false) {
@@ -52,10 +55,7 @@ export function PropertyStory({
           <h2 id={headingId} data-reveal="head">
             <span>Ein Ansprechpartner.</span> <span>Mehrere Objekte.</span>
           </h2>
-          <p className="objects-lead">
-            Treppenhausreinigung, Winterdienst, Hausmeisterservice und Glasreinigung – für ein einzelnes Haus oder
-            einen ganzen Wohnungsbestand.
-          </p>
+          <p className="objects-lead">{lead}</p>
 
           <div className="objects-tabs" role="tablist" aria-label="Objektservices" onKeyDown={onKeyDown}>
             {panels.map((panel, index) => {
@@ -73,10 +73,17 @@ export function PropertyStory({
                   aria-controls={`${baseId}-panel`}
                   tabIndex={selected ? 0 : -1}
                   className="objects-tab"
-                  onClick={() => select(index)}
-                  onMouseEnter={() => {
-                    if (window.matchMedia("(hover: hover)").matches) select(index);
+                  onClick={() => {
+                    window.clearTimeout(hoverTimer.current);
+                    select(index);
                   }}
+                  onMouseEnter={() => {
+                    if (!window.matchMedia("(hover: hover)").matches) return;
+                    // Short hover intent, so passing over the list on the way to the link does not switch tabs.
+                    window.clearTimeout(hoverTimer.current);
+                    hoverTimer.current = window.setTimeout(() => select(index), 180);
+                  }}
+                  onMouseLeave={() => window.clearTimeout(hoverTimer.current)}
                 >
                   <span className="objects-tab-label">{panel.title}</span>
                   <ArrowUpRight aria-hidden size={18} strokeWidth={1.5} />

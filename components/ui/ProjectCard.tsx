@@ -18,7 +18,7 @@ export function ProjectCard({
       <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl bg-border">
         <Image
           src={image}
-          alt={`${service} in ${location} – TopClean Nord`}
+          alt={`${service} in ${location} – TopClean Gebäudeservice GmbH`}
           fill
           priority={priority}
           sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

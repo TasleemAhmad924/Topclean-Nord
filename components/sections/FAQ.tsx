@@ -2,7 +2,7 @@ import { Accordion, type AccordionItem } from "@/components/ui/Accordion";
 
 const faqItems: AccordionItem[] = [
   {
-    question: "Welche Reinigungsleistungen bietet TopClean in Lübeck und Umgebung an?",
+    question: "Welche Reinigungsleistungen bietet die TopClean Gebäudeservice GmbH in Lübeck und Umgebung an?",
     answer:
       "Wir übernehmen u. a. Gebäude-, Büro-, Hotel- und Praxisreinigung, Grund- und Fensterreinigung, Reinigung von Ferienwohnungen und Privathaushalten sowie Treppenhaus- und Bodenpflege. Für Gewerbe und Privatkunden in Lübeck, an der Ostsee und im Umland stimmen wir Umfang und Rhythmus individuell ab.",
   },

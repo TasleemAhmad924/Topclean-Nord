@@ -24,14 +24,14 @@ export async function generateMetadata({ params }: GuideRouteProps): Promise<Met
     description: guide.metaDescription,
     alternates: { canonical: path },
     openGraph: {
-      title: `${guide.metaTitle} | ${site.shortName}`,
+      title: `${guide.metaTitle} | ${site.name}`,
       description: guide.metaDescription,
       url: path,
       type: "article",
       publishedTime: guide.published,
       modifiedTime: guide.updated,
     },
-    twitter: { card: "summary_large_image", title: `${guide.metaTitle} | ${site.shortName}`, description: guide.metaDescription },
+    twitter: { card: "summary_large_image", title: `${guide.metaTitle} | ${site.name}`, description: guide.metaDescription },
   };
 }
 
@@ -58,14 +58,6 @@ export default async function GuidePage({ params }: GuideRouteProps) {
         mainEntityOfPage: url,
         image: `${site.url}/opengraph-image.jpg`,
       },
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Startseite", item: site.url },
-          { "@type": "ListItem", position: 2, name: "Ratgeber", item: `${site.url}/ratgeber` },
-          { "@type": "ListItem", position: 3, name: guide.title, item: url },
-        ],
-      },
       ...(guide.faq
         ? [
             {
@@ -84,14 +76,6 @@ export default async function GuidePage({ params }: GuideRouteProps) {
   return (
     <article className="content-page page-width">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(graph) }} />
-      <nav className="service-breadcrumbs" aria-label="Brotkrumennavigation">
-        <ol>
-          <li><Link href="/">Startseite</Link></li>
-          <li><Link href="/ratgeber">Ratgeber</Link></li>
-          <li><span aria-current="page">{guide.metaTitle}</span></li>
-        </ol>
-      </nav>
-
       <header className="content-head">
         <h1>{guide.title}</h1>
         <p className="page-updated">
@@ -156,7 +140,7 @@ export default async function GuidePage({ params }: GuideRouteProps) {
       </div>
 
       <aside className="content-services" aria-label="Passende Leistungen">
-        <p>Passende Leistungen von {site.shortName}</p>
+        <p>Passende Leistungen der {site.name}</p>
         <ul>
           {guide.services.map((service) => (
             <li key={service.href}>
@@ -167,7 +151,7 @@ export default async function GuidePage({ params }: GuideRouteProps) {
           ))}
         </ul>
         <Link className="action-link action-link-primary" href="/kontakt">
-          Angebot anfragen <ArrowUpRight aria-hidden size={18} strokeWidth={1.75} />
+          Angebot anfordern <ArrowUpRight aria-hidden size={18} strokeWidth={1.75} />
         </Link>
       </aside>
     </article>

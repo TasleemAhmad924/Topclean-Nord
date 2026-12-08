@@ -25,7 +25,7 @@ export function About() {
         <RevealImage className="relative aspect-[4/5] w-full overflow-hidden rounded-sm lg:aspect-auto lg:h-[36rem]">
           <Image
             src="/images/ferienwohnung/ferienwohnung-reinigung-timmendorf-3.jpg"
-            alt="Gepflegte Ferienwohnung in Timmendorfer Strand nach der Reinigung durch TopClean Nord"
+            alt="Gepflegte Ferienwohnung in Timmendorfer Strand nach der Reinigung durch die TopClean Gebäudeservice GmbH"
             fill
             sizes="(min-width: 1024px) 50vw, 100vw"
             className="object-cover"
@@ -34,14 +34,14 @@ export function About() {
 
         <RevealGroup className="lg:mt-24" stagger={0.12}>
           <RevealItem>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">03 / Über TopClean</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-muted">03 / Über die TopClean Gebäudeservice GmbH</p>
             <h2 className="mt-4 text-[clamp(2.5rem,4.5vw,4rem)] font-semibold leading-[1.02] tracking-tight text-ink">
               Persönlich geführt.
               <br />
               Professionell organisiert.
             </h2>
             <p className="mt-6 max-w-[48ch] text-lg leading-relaxed text-muted">
-              TopClean ist ein familiengeführtes Unternehmen mit langjähriger Erfahrung im Reinigungsbereich. Unsere
+              Die TopClean Gebäudeservice GmbH ist ein familiengeführtes Unternehmen mit langjähriger Erfahrung im Reinigungsbereich. Unsere
               fortwährende Einsatzbereitschaft und unser Qualitätsanspruch sind die Basis für langfristige
               Zusammenarbeit.
             </p>

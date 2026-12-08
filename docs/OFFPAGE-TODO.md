@@ -1,4 +1,4 @@
-# Off-Page-To-dos – TopClean Nord Gebäudeservice GmbH
+# Off-Page-To-dos – TopClean Gebäudeservice GmbH
 
 Die Website ist technisch und inhaltlich vorbereitet. Die Platzierung bei „Winterdienst Lübeck“ oder
 „Treppenhausreinigung Lübeck“ entscheidet sich aber zum großen Teil **außerhalb** des Codes:
@@ -8,7 +8,7 @@ niemand garantieren. Die Liste ist nach Wirkung sortiert.
 **NAP überall exakt so (Name, Adresse, Telefon):**
 
 ```
-TopClean Nord Gebäudeservice GmbH
+TopClean Gebäudeservice GmbH
 Krempelsdorfer Allee 70, 23556 Lübeck
 +49 176 23483923 · info@topcleannord.de · https://www.topcleannord.de
 ```
@@ -31,7 +31,7 @@ Krempelsdorfer Allee 70, 23556 Lübeck
   - Öffnungszeiten eintragen und identisch in `lib/site.ts` → `openingHours` übernehmen.
 - [ ] **Adresskonflikt mit topclean-gartenbau.de klären:** Beide Marken führen derzeit „Schwartauer Allee 99“. Gartenbau-Impressum und -Profile prüfen, damit Google die Unternehmen nicht vermischt.
 - [ ] **Alte Einträge mit „Schwartauer Allee 99“** überall auf die neue Adresse ändern (siehe Abschnitt 3).
-- [ ] **Firmierung als GmbH** überall nachziehen: Google-Profil, Verzeichnisse, Rechnungen, E-Mail-Signatur – exakt „TopClean Nord Gebäudeservice GmbH“.
+- [ ] **Firmierung als GmbH** überall nachziehen: Google-Profil, Verzeichnisse, Rechnungen, E-Mail-Signatur – exakt „TopClean Gebäudeservice GmbH“.
 - [ ] **Bing Places** (kann das Google-Profil importieren) und **Apple Business Connect** einrichten.
 - [ ] Jede Profil-URL in `lib/site.ts` → `sameAs` eintragen.
 
@@ -79,7 +79,7 @@ Krempelsdorfer Allee 70, 23556 Lübeck
 
 - [ ] Die Fragen aus `SEO-AUDIT.md`, Abschnitt 4, in ChatGPT (mit Suche), Perplexity, Google AI Overviews / AI Mode, Copilot und Claude stellen.
 - [ ] Notieren:
-  - Wird TopClean Nord genannt oder verlinkt?
+  - Wird die TopClean Gebäudeservice GmbH genannt oder verlinkt?
   - Welche Quelle wird stattdessen zitiert?
 - [ ] Wenn Verzeichnisse zitiert werden: Dort den Eintrag vervollständigen. KI-Systeme übernehmen oft deren Daten.
 - [ ] In der Search Console die Impressionen der Ratgeber-Seiten beobachten. Diese Seiten werden am ehesten in KI-Antworten verwendet.

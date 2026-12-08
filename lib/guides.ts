@@ -15,7 +15,7 @@ export interface GuideSection {
 export interface Guide {
   slug: string;
   title: string;
-  /** ≤ 44 characters (layout appends " | TopClean Nord"). */
+  /** ≤ 44 characters (layout appends " | TopClean Gebäudeservice GmbH"). */
   metaTitle: string;
   metaDescription: string;
   /** 2–3 sentence answer shown directly below the H1. */

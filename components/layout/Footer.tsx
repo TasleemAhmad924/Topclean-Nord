@@ -18,9 +18,12 @@ export function Footer() {
         <div className="footer-about">
           <Link href="/" className="footer-brand">
             <Image src="/logo.png" alt="" width={48} height={48} />
-            <span>{site.shortName}<small>Gebäudeservice</small></span>
+            <span>{site.shortName}<small>Gebäudeservice GmbH</small></span>
           </Link>
-          <p>{site.entityDescription}</p>
+          <p>
+            Familiengeführter Gebäudeservice aus Lübeck – für Hausverwaltungen, Unternehmen, Einrichtungen und
+            Privatkunden in Lübeck und Umgebung.
+          </p>
           <address className="footer-nap">
             <strong>{site.name}</strong>
             <span>{site.address.street}</span>

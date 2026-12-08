@@ -1,6 +1,6 @@
-# TopClean Nord
+# TopClean Gebäudeservice GmbH
 
-The TopClean Nord website uses Next.js, React, TypeScript and Tailwind CSS.
+The TopClean Gebäudeservice GmbH website uses Next.js, React, TypeScript and Tailwind CSS.
 
 ## Local development
 
@@ -12,7 +12,11 @@ Open [http://localhost:3000](http://localhost:3000) to view the site.
 
 ## Contact form delivery
 
-The contact form submits to `/api/contact`. Configure `CONTACT_WEBHOOK_URL` in the deployment environment with the receiving webhook URL before accepting inquiries. The endpoint must accept a JSON `POST` and return a successful HTTP status.
+Integrations are configured with environment variables (see `.env.example`):
+
+- Contact form: Web3Forms, sent from the browser. The public access key is the default in `components/ContactForm.tsx`; `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` overrides it.
+- Cookie consent: CCM19 (free plan, domain www.topcleannord.de). The public embed URL is the default in `lib/cookieConsent.ts`; `NEXT_PUBLIC_CCM19_SCRIPT_URL` overrides it, `off` falls back to the site's own minimal notice.
+- Google reviews: Places API (New), fetched on the server once a day. Only `GOOGLE_PLACES_API_KEY` (secret, Vercel only) is required; the Place ID defaults to the Google profile and `GOOGLE_PLACE_ID` overrides it. Without a key the homepage shows the static quote from `lib/reviews.ts`.
 
 If the webhook is not configured or does not accept a submission, the form reports an error rather than confirming an undelivered inquiry. Do not commit webhook URLs or credentials to the repository.
 

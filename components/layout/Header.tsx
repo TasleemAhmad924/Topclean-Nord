@@ -60,11 +60,11 @@ export function Header() {
       className={`site-header${scrolled ? " is-scrolled" : ""}${hidden && !mobileOpen ? " is-hidden" : ""}`}
     >
       <div className="page-width header-inner">
-        <Link href="/" className="brand-lockup" aria-label={`${site.shortName} – Startseite`} onClick={closeMenu}>
+        <Link href="/" className="brand-lockup" aria-label={`${site.name} – Startseite`} onClick={closeMenu}>
           <Image src="/logo.png" alt="" width={54} height={54} loading="eager" className="brand-logo" />
           <span className="brand-wordmark">
-            <strong>TopClean Nord</strong>
-            <span>Gebäudeservice</span>
+            <strong>{site.shortName}</strong>
+            <span>Gebäudeservice GmbH</span>
           </span>
         </Link>
 
@@ -135,7 +135,7 @@ export function Header() {
         <div className="mobile-nav-contact">
           <a href={phoneHref}>{site.phoneDisplay}</a>
           <Link href="/#kontakt" className="action-link action-link-primary" onClick={closeMenu}>
-            Angebot anfragen <ArrowUpRight aria-hidden size={16} strokeWidth={1.75} />
+            Angebot anfordern <ArrowUpRight aria-hidden size={16} strokeWidth={1.75} />
           </Link>
         </div>
       </div>

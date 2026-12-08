@@ -1,16 +1,16 @@
-# SEO- und GEO-Audit – TopClean Nord Gebäudeservice GmbH
+# SEO- und GEO-Audit – TopClean Gebäudeservice GmbH
 
-Stand: 16. November 2026 · Basis: Codebase (Next.js 16.3.6), Live-Site topcleannord.de, Websuche
+Stand: 16. November 2026, aktualisiert 8. Dezember 2026 · Basis: Codebase (Next.js 16.3.6), Live-Site topcleannord.de, Websuche
 
 ## 1. Ausgangslage
 
 | Bereich | Befund vorher | Status jetzt |
 |---|---|---|
 | Live-Site | 80 URLs, viele Orts-Dubletten („bodenreinigung-groemitz“, „treppenhaus-reinigung-haffkrug“ …) mit austauschbarem Text | Neue Struktur: 20 Leistungsseiten, 6 Ratgeber; alle 80 alten URLs per 301 auf die passende Seite (geprüft: 80/80 → 200) |
-| NAP | Live: „Schwartauer Allee 99, 23554 Lübeck“, Name uneinheitlich („TopClean Gebäudeservice“, „Top Clean Nord Gebäudeservice“, „TopClean“) | Überall aus `lib/site.ts`: **TopClean Nord Gebäudeservice GmbH · Krempelsdorfer Allee 70 · 23556 Lübeck · +49 176 23483923** |
+| NAP | Live: „Schwartauer Allee 99, 23554 Lübeck“, Name uneinheitlich („TopClean Gebäudeservice“, „Top Clean Nord Gebäudeservice“, „TopClean“) | Überall aus `lib/site.ts`: **TopClean Gebäudeservice GmbH · Krempelsdorfer Allee 70 · 23556 Lübeck · +49 176 23483923** |
 | Rechtstexte | `/impressum`, `/datenschutz`, `/cookie-einstellungen` lieferten im neuen Projekt 404 | Vorhanden, aktualisiert (DDG/TDDDG statt TMG/TTDSG, keine Google-Analytics/Ads-Abschnitte mehr, weil nicht eingebunden) |
 | Startseiten-H1 | Live: „Reinigung auf höchstem Niveau“ (ohne Leistung/Ort) | „Gebäudereinigung in Lübeck.“ |
-| Schema | Live: keins erkennbar | WebSite, LocalBusiness+ProfessionalService (@id), OfferCatalog → Service-@id, WebPage, Service, BreadcrumbList, FAQPage, Article, AboutPage, ContactPage, ItemList |
+| Schema | Live: keins erkennbar | WebSite, LocalBusiness+ProfessionalService (@id), OfferCatalog → Service-@id, WebPage, Service, FAQPage, Article, AboutPage, ContactPage, ItemList |
 | robots.txt | `Allow: /` für alle | Explizit erlaubt: Googlebot, Bingbot, OAI-SearchBot, ChatGPT-User, GPTBot, PerplexityBot, Perplexity-User, ClaudeBot, Claude-SearchBot, Claude-User, Applebot, Google-Extended; `/api/` gesperrt |
 | Lint | 1 Fehler (CookieConsent) | 0 Fehler |
 
@@ -18,7 +18,7 @@ Stand: 16. November 2026 · Basis: Codebase (Next.js 16.3.6), Live-Site topclean
 - Eigene Marke „Topclean Garten- & Landschaftsbau“, Impressum ebenfalls **Schwartauer Allee 99, 23554 Lübeck**, verantwortlich Alican Kücük, Telefon +49 15560 657183.
 - Kein kopierter Text zwischen den Domains gefunden, keine gegenseitigen Links.
 - **Risiko:** Gleiche Adresse auf zwei Marken, und die Gartenbau-Seite bietet ebenfalls „Winterdienst“ an. Google kann die Einträge vermischen, und beide konkurrieren um „Winterdienst Lübeck“.
-- **Empfehlung:** Adressen sauber trennen (TopClean Nord jetzt Krempelsdorfer Allee 70) und im Google-Profil jeweils eigene Kategorien setzen. Optional ein „Partner“-Link mit klarer Abgrenzung (Grünpflege → Gartenbau, Reinigung → TopClean Nord).
+- **Empfehlung:** Adressen sauber trennen (TopClean jetzt Krempelsdorfer Allee 70) und im Google-Profil jeweils eigene Kategorien setzen. Optional ein „Partner“-Link mit klarer Abgrenzung (Grünpflege → Gartenbau, Reinigung → TopClean Gebäudeservice).
 - `/gartenservice` leitet auf `/hausmeisterservice` weiter. Gartenpflege wird hier nicht angeboten.
 
 ## 2. Wettbewerb (Websuche, 16.11.2026)
@@ -85,12 +85,14 @@ Jede Frage ist auf der Website direkt beantwortet: als Antwortblock, H2 oder FAQ
 | 11 | Worauf achten bei der Beauftragung einer Reinigungsfirma? | `/ratgeber/reinigungsfirma-beauftragen-checkliste` |
 | 12 | Wer reinigt Kitas in Lübeck? | `/kita-reinigung` |
 | 13 | Gibt es eine Hotelreinigung in Travemünde? | `/hotelreinigung` |
-| 14 | Wer ist TopClean Nord? | `/ueber-uns`, `llms.txt`, Schema `description` |
+| 14 | Wer ist die TopClean Gebäudeservice GmbH? | `/ueber-uns`, `llms.txt`, Schema `description` |
 
 ## 5. Umgesetzte Technik (Phase 2 + 4b)
 
 **Metadaten und URLs**
-- Pro Seite: Title ≤ 60 Zeichen („Leistung in Lübeck | TopClean Nord“), Description ≤ 155 Zeichen mit Handlungsaufforderung.
+- Pro Seite: Title „Leistung in Lübeck | TopClean Gebäudeservice GmbH“, Description ≤ 155 Zeichen mit Handlungsaufforderung.
+- Seit Dezember 2026 steht auf Kundenwunsch überall der volle Name. Titel sind dadurch 60–80 Zeichen lang; Google kürzt hinten, Leistung und Ort stehen vorn und bleiben sichtbar.
+- Keine Brotkrümel-Navigation und kein BreadcrumbList-Schema mehr (Kundenwunsch, Dezember 2026).
 - Canonical, Open Graph und Twitter-Tags auf jeder Seite. Das Root-Layout setzt bewusst kein Canonical mehr, damit die 404-Seite nicht auf `/` zeigt.
 - Genau eine H1 je Seite, mit Leistung und Ort.
 - Eigene 404-Seite (noindex) mit Links zu den Leistungen.
@@ -126,7 +128,9 @@ Alles liegt in `lib/site.ts`. Felder ohne Wert werden nicht angezeigt und nicht 
 | `{{TODO: Registergericht + HRB-Nummer (Pflicht für GmbH im Impressum)}}` | `site.registerCourt`, `site.registerNumber` |
 | `{{TODO: USt-IdNr. (falls vorhanden)}}` | `site.vatId` |
 | `{{TODO: Firmierung und Geschäftsführer mit Registerauszug abgleichen}}` | `site.legalName`, `site.owner` |
-| `{{TODO: Dienst hinter CONTACT_WEBHOOK_URL in Datenschutz nennen}}` | `app/datenschutz/page.tsx` |
+| `{{TODO: Web3Forms-Access-Key, AV-Vertrag (web3forms.com/dpa) annehmen}}` | `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` |
+| `{{TODO: CCM19-Konto, Einbettungscode, AV-Vertrag}}` | `NEXT_PUBLIC_CCM19_SCRIPT_URL` |
+| `{{TODO: Google Places API-Key + Place ID}}` | `GOOGLE_PLACES_API_KEY`, `GOOGLE_PLACE_ID` |
 | `{{TODO: Werdegang Geschäftsführer, Teamfoto}}` | `app/ueber-uns/page.tsx` |
 | `{{TODO: Referenzkunden (nur mit Freigabe)}}` | – |
 | `{{TODO: Rechtstexte juristisch prüfen lassen}}` | Impressum, Datenschutz |

@@ -1,10 +1,22 @@
 "use client";
 
 import { useState } from "react";
-import { clearConsent } from "@/lib/cookieConsent";
+import { ccm19ScriptUrl, clearConsent, openCcm19Settings } from "@/lib/cookieConsent";
 
+/** With CCM19: opens its settings dialog. Without: deletes the stored confirmation of the own notice. */
 export function ResetConsentButton() {
   const [done, setDone] = useState(false);
+
+  if (ccm19ScriptUrl) {
+    return (
+      <p>
+        <button type="button" className="action-link action-link-primary" onClick={() => openCcm19Settings()}>
+          Cookie-Einstellungen öffnen
+        </button>
+      </p>
+    );
+  }
+
   return (
     <p>
       <button

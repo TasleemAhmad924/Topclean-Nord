@@ -15,7 +15,7 @@ export function MobileActionBar() {
         WhatsApp
       </a>
       <Link href="/#kontakt" className="mobile-action-bar-primary">
-        Angebot anfragen
+        Angebot anfordern
       </Link>
     </nav>
   );

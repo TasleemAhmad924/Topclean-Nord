@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import { gewerbePages } from "@/lib/content/gewerbe";
 import { immobilienPages } from "@/lib/content/immobilien";
 import { sonderPages } from "@/lib/content/sonder";
+import { site } from "@/lib/site";
 
-export { propertyStoryPanels } from "@/lib/content/panels";
+export { homeStoryPanels, propertyStoryPanels } from "@/lib/content/panels";
 export { defaultProcess, standardLocations } from "@/lib/content/shared";
 
 export interface ServicePageSection {
@@ -53,13 +54,13 @@ export interface ServicePageProof {
  */
 export interface ServicePageContent {
   canonical: string;
-  /** Short service name: breadcrumb label and schema `serviceType`. */
+  /** Short service name: schema `serviceType`. */
   service: string;
   /** H1 – contains the service and Lübeck (or the region). */
   title: string;
   /** H1 with soft hyphens for display; falls back to `title`. */
   displayTitle?: string;
-  /** ≤ 44 characters – the layout appends " | TopClean Nord" (≤ 60 in total). */
+  /** ≤ 44 characters – the layout appends " | TopClean Gebäudeservice GmbH". */
   metaTitle: string;
   /** ≤ 155 characters, ends with a call to action. */
   metaDescription: string;
@@ -81,7 +82,6 @@ export interface ServicePageContent {
   };
   proof?: ServicePageProof;
   story?: StoryPanel[];
-  breadcrumb?: { label: string; href: string };
   faq: ServicePageFaq[];
   related: ServicePageLink[];
   /** ISO date of the last content review; defaults to `contentUpdated`. */
@@ -118,16 +118,16 @@ export function getServicePageMetadata(content: ServicePageContent): Metadata {
     description: content.metaDescription,
     alternates: { canonical: content.canonical },
     openGraph: {
-      title: `${content.metaTitle} | TopClean Nord`,
+      title: `${content.metaTitle} | ${site.name}`,
       description: content.metaDescription,
       url: content.canonical,
       type: "website",
       locale: "de_DE",
-      siteName: "TopClean Nord Gebäudeservice GmbH",
+      siteName: site.name,
     },
     twitter: {
       card: "summary_large_image",
-      title: `${content.metaTitle} | TopClean Nord`,
+      title: `${content.metaTitle} | ${site.name}`,
       description: content.metaDescription,
     },
   };

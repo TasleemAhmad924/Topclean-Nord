@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Phone } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import { ContactForm } from "@/components/ContactForm";
+import { CustomerReviews } from "@/components/sections/CustomerReviews";
 import { HeroVideo } from "@/components/sections/HeroVideo";
 import { PropertyStory } from "@/components/sections/PropertyStory";
 import { Accordion } from "@/components/ui/Accordion";
-import { BeforeAfter } from "@/components/ui/BeforeAfter";
-import { propertyStoryPanels } from "@/lib/servicePageContent";
+import { homeStoryPanels } from "@/lib/servicePageContent";
 import { mailHref, phoneHref, serviceGroups, site, whatsappHref } from "@/lib/site";
-import { reviews } from "@/lib/reviews";
 
 const title = "Gebäudereinigung & Winterdienst in Lübeck";
 const description =
-  "TopClean Nord ist Ihre familiengeführte Reinigungsfirma in Lübeck: Treppenhausreinigung, Winterdienst, Gebäude- und Unterhaltsreinigung. Angebot anfordern.";
+  "TopClean Gebäudeservice GmbH: familiengeführte Reinigungsfirma in Lübeck für Treppenhaus, Winterdienst, Gebäude- und Unterhaltsreinigung. Anfragen.";
 
 export const metadata: Metadata = {
-  title: { absolute: `${title} | ${site.shortName}` },
+  title: { absolute: `${title} | ${site.name}` },
   description,
   alternates: { canonical: "/" },
-  openGraph: { title: `${title} | ${site.shortName}`, description, url: "/", type: "website" },
-  twitter: { card: "summary_large_image", title: `${title} | ${site.shortName}`, description },
+  openGraph: { title: `${title} | ${site.name}`, description, url: "/", type: "website" },
+  twitter: { card: "summary_large_image", title: `${title} | ${site.name}`, description },
 };
 
 const hubs = [
@@ -48,23 +47,54 @@ const hubs = [
 ];
 
 const serviceAreas = [
-  { place: "Lübeck", note: "Alle Stadtteile – von St. Jürgen bis Travemünde", href: "/treppenhausreinigung" },
-  { place: "Bad Schwartau · Stockelsdorf · Ratekau", note: "Treppenhausreinigung, Winterdienst & Unterhaltsreinigung", href: "/winterdienst" },
+  { place: "Lübeck", note: "Alle Stadtteile – von St. Jürgen bis Travemünde", href: "/leistungen" },
+  { place: "Bad Schwartau · Stockelsdorf · Ratekau", note: "Treppenhausreinigung, Winterdienst & Unterhaltsreinigung", href: "/leistungen" },
   { place: "Timmendorfer Strand · Scharbeutz", note: "Objektservice & Ferienwohnungen", href: "/ferienwohnungsreinigung/ostsee" },
   { place: "Reinfeld · Groß Grönau · Krummesse · Lüdersdorf", note: "Nach Objekt und Leistungsumfang", href: "/kontakt" },
   { place: "Hamburg", note: "Ferienwohnungsreinigung für Vermieter & Agenturen", href: "/ferienwohnungsreinigung/hamburg" },
 ];
 
+const referencePairs = [
+  {
+    id: "aussentreppe",
+    title: "Außentreppe einer Wohnanlage",
+    place: "Lübeck",
+    label: "Außentreppe einer Wohnanlage in Lübeck",
+    before: "/images/vorher-nachher/garten-treppen-reinigung-luebeck-vorher.jpeg",
+    after: "/images/vorher-nachher/garten-treppen-reinigung-luebeck-nachher.jpeg",
+    position: "center 55%",
+  },
+  {
+    id: "treppenhaus",
+    title: "Treppenhausreinigung",
+    href: "/treppenhausreinigung",
+    place: "Mehrfamilienhaus · Lübeck",
+    label: "Treppenhaus eines Mehrfamilienhauses in Lübeck",
+    before: "/images/vorher-nachher/treppenhaus-reinigung-luebeck-vorher.jpeg",
+    after: "/images/vorher-nachher/treppenhaus-reinigung-luebeck-nachher.jpeg",
+    position: "center 45%",
+  },
+  {
+    id: "balkon",
+    title: "Balkon",
+    place: "Lübeck",
+    label: "Balkon in Lübeck",
+    before: "/images/vorher-nachher/balkon-reinigung-luebeck-vorher.jpeg",
+    after: "/images/vorher-nachher/balkon-reinigung-luebeck-nachher.jpeg",
+    position: "center 45%",
+  },
+];
+
 const homeFaq = [
   {
-    question: "Welche Reinigungsleistungen bietet TopClean Nord in Lübeck an?",
+    question: "Welche Reinigungsleistungen bietet die TopClean Gebäudeservice GmbH in Lübeck an?",
     answer:
       "Treppenhausreinigung, Winterdienst, Hausmeisterservice und Glasreinigung für Wohnimmobilien; Unterhalts-, Büro-, Praxis-, Kita-, Schul-, Hotel- und Fitnessstudio-Reinigung für Unternehmen und Einrichtungen; dazu Grund-, Boden- und Bauendreinigung, Privathaushalt- und Ferienwohnungsreinigung.",
   },
   {
-    question: "Für wen arbeitet TopClean Nord?",
+    question: "Für wen arbeitet die TopClean Gebäudeservice GmbH?",
     answer:
-      "TopClean Nord Gebäudeservice GmbH ist ein familiengeführter Betrieb aus Lübeck. Wir arbeiten für Hausverwaltungen, WEGs, Wohnungsunternehmen und Vermieter, für Unternehmen, Praxen, Kitas, Schulen und Hotels, für Privathaushalte sowie für Ferienvermieter und Agenturen an der Ostsee.",
+      "Die TopClean Gebäudeservice GmbH ist ein familiengeführter Betrieb aus Lübeck. Wir arbeiten für Hausverwaltungen, WEGs, Wohnungsunternehmen und Vermieter, für Unternehmen, Praxen, Kitas, Schulen und Hotels, für Privathaushalte sowie für Ferienvermieter und Agenturen an der Ostsee.",
   },
   {
     question: "Wann sollte der Winterdienst beauftragt werden?",
@@ -72,7 +102,7 @@ const homeFaq = [
       "Am besten im Herbst, vor den ersten Frostnächten. Dann stehen Flächen, Prioritäten und die schriftliche Übertragung der Räum- und Streupflicht fest, bevor es glatt wird.",
   },
   {
-    question: "In welchen Orten ist TopClean Nord im Einsatz?",
+    question: "In welchen Orten ist die TopClean Gebäudeservice GmbH im Einsatz?",
     answer:
       "In Lübeck und Umgebung: Bad Schwartau, Stockelsdorf, Ratekau, Travemünde, Timmendorfer Strand, Scharbeutz sowie Reinfeld, Groß Grönau, Krummesse und Lüdersdorf nach Absprache. Ferienwohnungen betreuen wir zusätzlich in Hamburg.",
   },
@@ -88,7 +118,6 @@ function jsonLd(data: Record<string, unknown>) {
 }
 
 export default function Home() {
-  const review = reviews[0];
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -122,9 +151,6 @@ export default function Home() {
               <Link className="btn btn-light" href="#kontakt">
                 Angebot anfordern <ArrowUpRight aria-hidden size={18} strokeWidth={1.75} />
               </Link>
-              <a className="btn btn-ghost-light" href={phoneHref}>
-                <Phone aria-hidden size={16} strokeWidth={1.75} /> {site.phoneDisplay}
-              </a>
             </div>
           </div>
           <aside className="hero-glass" aria-label="Direkter Kontakt">
@@ -134,12 +160,9 @@ export default function Home() {
               WhatsApp schreiben <ArrowUpRight aria-hidden size={14} strokeWidth={1.75} />
             </a>
           </aside>
-          <a className="hero-scroll" href="#leistungen" aria-label="Zu den Leistungen scrollen">
-            <span />
-          </a>
         </div>
         <ul className="page-width hero-facts" aria-label="Auf einen Blick">
-          <li><strong>Sitz in Lübeck</strong><span>{site.address.street}</span></li>
+          <li><strong>Sitz in Lübeck</strong><span>{site.address.street.replace(/ (\S+)$/, "\u00a0$1")}</span></li>
           <li><strong>Ein Ansprechpartner</strong><span>Für alle Objekte und Leistungen</span></li>
           <li><strong>Klar vereinbart</strong><span>Umfang, Intervalle und Zugänge</span></li>
           <li><strong>Lübeck &amp; Ostholstein</strong><span>Von Bad Schwartau bis Scharbeutz</span></li>
@@ -160,7 +183,7 @@ export default function Home() {
       <section id="leistungen" className="services page-width" aria-labelledby="services-title">
         <span id="leistungsbereiche" aria-hidden />
         <div className="section-head">
-          <h2 id="services-title" data-reveal="head">Leistungen für Immobilien und Unternehmen.</h2>
+          <h2 id="services-title" data-reveal="head">Leistungen für Immobilien und Unternehmen</h2>
           <p>
             Ob einzelnes Mehrfamilienhaus, Praxis oder ganzer Wohnungsbestand: Sie beschreiben das Objekt, wir stimmen
             Umfang und Rhythmus ab und bleiben Ihr fester Kontakt.
@@ -224,133 +247,104 @@ export default function Home() {
 
       <div id="hausverwaltungen">
         <PropertyStory
-          panels={propertyStoryPanels}
+          panels={homeStoryPanels}
           headingId="property-title"
+          lead="Treppenhaus, Winterdienst, Hausmeisterservice, Glas und Ferienwohnungen – für ein einzelnes Haus oder einen ganzen Bestand."
           cta={{ label: "Objektservice für Hausverwaltungen", href: "/hausverwaltungen" }}
         />
       </div>
 
-      <section id="referenzen" className="references" aria-labelledby="references-title">
-        <div className="page-width references-head">
+      <section id="referenzen" className="references page-width" aria-labelledby="references-title">
+        <div className="references-head">
           <h2 id="references-title" data-reveal="head">Vorher. Nachher. Aus Lübeck.</h2>
-          <p>Echte Aufträge, keine Symbolbilder. Ziehen Sie den Regler, um den Unterschied zu sehen.</p>
+          <p>Echte Aufträge, keine Symbolbilder.</p>
         </div>
 
-        <figure className="reference-feature" data-reveal="mask">
-          <BeforeAfter
-            before="/images/vorher-nachher/garten-treppen-reinigung-luebeck-vorher.jpeg"
-            after="/images/vorher-nachher/garten-treppen-reinigung-luebeck-nachher.jpeg"
-            label="Außentreppe in Lübeck"
-            aspect="aspect-wide"
-            sizes="100vw"
-            position="center 58%"
-          />
-          <figcaption className="page-width reference-caption">
-            <h3>Außentreppe einer Wohnanlage</h3>
-            <p>Lübeck</p>
-          </figcaption>
-        </figure>
-
-        <div className="page-width reference-pair">
-          <figure className="reference-pair-large" data-reveal="mask">
-            <BeforeAfter
-              before="/images/vorher-nachher/treppenhaus-reinigung-luebeck-vorher.jpeg"
-              after="/images/vorher-nachher/treppenhaus-reinigung-luebeck-nachher.jpeg"
-              label="Treppenhaus in Lübeck"
-              aspect="aspect-portrait"
-              sizes="(min-width: 1000px) 46vw, 100vw"
-              position="center 40%"
-            />
-            <figcaption className="reference-caption">
-              <h3>
-                <Link href="/treppenhausreinigung">Treppenhausreinigung</Link>
-              </h3>
-              <p>Mehrfamilienhaus · Lübeck</p>
-            </figcaption>
-          </figure>
-          <figure className="reference-pair-small" data-reveal="mask">
-            <BeforeAfter
-              before="/images/vorher-nachher/balkon-reinigung-luebeck-vorher.jpeg"
-              after="/images/vorher-nachher/balkon-reinigung-luebeck-nachher.jpeg"
-              label="Balkon in Lübeck"
-              aspect="aspect-square"
-              sizes="(min-width: 1000px) 34vw, 100vw"
-              position="center 45%"
-            />
-            <figcaption className="reference-caption">
-              <h3>Balkon</h3>
-              <p>Lübeck</p>
-            </figcaption>
-          </figure>
+        <div className="references-grid">
+          {referencePairs.map((pair, index) => (
+            <figure key={pair.id} className={index === 0 ? "ref ref-feature" : "ref"} data-reveal="mask">
+              <div className="ref-pair">
+                {(["before", "after"] as const).map((state) => (
+                  <div key={state} className="ref-shot">
+                    <Image
+                      src={pair[state]}
+                      alt={`${pair.label} ${state === "before" ? "vor" : "nach"} der Reinigung`}
+                      fill
+                      sizes={index === 0 ? "(min-width: 1000px) 34vw, 50vw" : "(min-width: 1000px) 14vw, 50vw"}
+                      style={{ objectPosition: pair.position }}
+                    />
+                    <span className="ref-tag">{state === "before" ? "Vorher" : "Nachher"}</span>
+                  </div>
+                ))}
+              </div>
+              <figcaption>
+                <h3>{pair.href ? <Link href={pair.href}>{pair.title}</Link> : pair.title}</h3>
+                <p>{pair.place}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </section>
 
       <section id="ferienobjekte" className="holiday" aria-labelledby="holiday-title">
-        <div className="page-width holiday-layout">
-          <figure className="holiday-photo" data-reveal="mask">
-            <Image
-              src="/images/ferienwohnung/ferienwohnung-reinigung-timmendorf-3.jpg"
-              alt="Gepflegtes Schlafzimmer einer Ferienwohnung in Timmendorfer Strand"
-              fill
-              sizes="(min-width: 1000px) 38vw, 100vw"
-              className="holiday-photo-image"
-            />
-            <figcaption>Timmendorfer Strand</figcaption>
-          </figure>
-          <div className="holiday-copy">
-            <h2 id="holiday-title" data-reveal="head">Ferienwohnung bereit für den nächsten Gast.</h2>
-            <p>
-              Wechselreinigung für Vermieter und Agenturen in Travemünde, Timmendorfer Strand, Scharbeutz und Hamburg –
-              abgestimmt auf Check-out, Check-in und Zugänge.
-            </p>
-            <ul className="holiday-points">
-              <li>Wechseltermine</li>
-              <li>Zugänge</li>
-              <li>Umfang je Objekt</li>
-            </ul>
-            <Link className="action-link action-link-primary" href="/ferienwohnungsreinigung">
-              Ferienwohnungsreinigung <ArrowUpRight aria-hidden size={18} strokeWidth={1.75} />
-            </Link>
-          </div>
+        <figure className="holiday-photo" data-reveal="mask">
+          <Image
+            src="/images/ferienwohnung/ferienwohnung-reinigung-timmendorf-3.jpg"
+            alt="Gepflegtes Schlafzimmer einer Ferienwohnung in Timmendorfer Strand"
+            fill
+            sizes="(min-width: 1000px) 50vw, 100vw"
+            className="holiday-photo-image"
+          />
+          <figcaption>Timmendorfer Strand</figcaption>
+        </figure>
+        <div className="holiday-copy">
+          <h2 id="holiday-title" data-reveal="head">Ferienwohnung bereit für den nächsten Gast.</h2>
+          <p>
+            Wechselreinigung für Vermieter und Agenturen in Travemünde, Timmendorfer Strand, Scharbeutz und Hamburg –
+            abgestimmt auf Check-out, Check-in und Zugänge.
+          </p>
+          <ul className="holiday-points">
+            {["Wechseltermine", "Zugänge", "Umfang je Objekt"].map((point) => (
+              <li key={point}>
+                <Check aria-hidden size={18} strokeWidth={2} />
+                {point}
+              </li>
+            ))}
+          </ul>
+          <Link className="action-link action-link-primary" href="/ferienwohnungsreinigung">
+            Ferienwohnungsreinigung <ArrowUpRight aria-hidden size={18} strokeWidth={1.75} />
+          </Link>
         </div>
       </section>
 
-      <section className="process page-width" aria-labelledby="process-title">
-        <div className="process-head">
-          <h2 id="process-title" data-reveal="head">Von der Anfrage zur laufenden Betreuung.</h2>
+      <section className="process" aria-labelledby="process-title">
+        <div className="page-width">
+          <div className="process-head">
+            <h2 id="process-title" data-reveal="head">Von der Anfrage zur laufenden Betreuung</h2>
+          </div>
+          <ol className="process-steps" data-reveal="line">
+            <li><span>1</span><h3>Anfrage</h3><p>Objekt, Adresse und gewünschte Leistung schicken.</p></li>
+            <li><span>2</span><h3>Objekt aufnehmen</h3><p>Flächen, Zugänge und Besonderheiten klären.</p></li>
+            <li><span>3</span><h3>Angebot</h3><p>Umfang und Intervall schriftlich festhalten.</p></li>
+            <li><span>4</span><h3>Betreuung</h3><p>Fester Ansprechpartner ab dem ersten Termin.</p></li>
+          </ol>
         </div>
-        <ol className="process-steps" data-reveal="line">
-          <li><span>1</span><h3>Anfrage</h3><p>Objekt, Adresse und gewünschte Leistung schicken.</p></li>
-          <li><span>2</span><h3>Objekt aufnehmen</h3><p>Flächen, Zugänge und Besonderheiten klären.</p></li>
-          <li><span>3</span><h3>Angebot</h3><p>Umfang und Intervall schriftlich festhalten.</p></li>
-          <li><span>4</span><h3>Betreuung</h3><p>Fester Ansprechpartner ab dem ersten Termin.</p></li>
-        </ol>
       </section>
 
-      {review && (
-        <section className="review" aria-labelledby="review-title">
-          <div className="page-width review-layout">
-            <div className="review-label">
-              <h2 id="review-title" data-reveal="head">Was Kunden sagen.</h2>
-              <p className="review-rating">{review.service} <span aria-hidden>·</span> {review.location}</p>
-            </div>
-            <figure className="review-quote">
-              <blockquote>„{review.quote}“</blockquote>
-              <figcaption>{review.author} <span aria-hidden>·</span> {review.location}</figcaption>
-            </figure>
-          </div>
-        </section>
-      )}
+      <CustomerReviews />
 
       <section className="area page-width" aria-labelledby="service-area-title">
         <div className="area-head">
-          <h2 id="service-area-title" data-reveal="head">Einsatzgebiet: Lübeck und Region.</h2>
+          <h2 id="service-area-title" data-reveal="head">Einsatzgebiet: Lübeck und Region</h2>
         </div>
         <ul className="area-list" data-reveal="stagger">
           {serviceAreas.map((area) => (
             <li key={area.place}>
-              <strong>{area.place}</strong>
-              <span><Link href={area.href}>{area.note}</Link></span>
+              <Link href={area.href}>
+                <strong>{area.place.replace(/ · /g, "\u00a0· ")}</strong>
+                <span>{area.note}</span>
+                <ArrowUpRight aria-hidden size={20} strokeWidth={1.5} />
+              </Link>
             </li>
           ))}
         </ul>
@@ -358,7 +352,17 @@ export default function Home() {
 
       <section id="faq" className="home-faq" aria-labelledby="home-faq-title">
         <div className="page-width home-faq-layout">
-          <h2 id="home-faq-title" data-reveal="head">Häufige Fragen.</h2>
+          <div className="home-faq-aside">
+            <h2 id="home-faq-title" data-reveal="head">Häufige Fragen</h2>
+            <p>
+              Ihre Frage ist nicht dabei? Rufen Sie an unter <a href={phoneHref}>{site.phoneDisplay}</a> oder schreiben
+              Sie uns per{" "}
+              <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
+                WhatsApp
+              </a>
+              .
+            </p>
+          </div>
           <Accordion items={homeFaq} />
         </div>
       </section>

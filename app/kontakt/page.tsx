@@ -4,13 +4,13 @@ import { jsonLd } from "@/lib/schema";
 import { businessId, mailHref, phoneHref, site, whatsappHref } from "@/lib/site";
 
 const description =
-  "Kontakt zu TopClean Nord in Lübeck: Krempelsdorfer Allee 70, Telefon +49 176 23483923, WhatsApp oder Formular. Angebot für Ihr Objekt anfordern.";
+  "Kontakt zur TopClean Gebäudeservice GmbH, Krempelsdorfer Allee 70, Lübeck: Telefon +49 176 23483923, WhatsApp oder Formular. Angebot anfordern.";
 
 export const metadata: Metadata = {
   title: "Kontakt & Angebot – Reinigung Lübeck",
   description,
   alternates: { canonical: "/kontakt" },
-  openGraph: { title: `Kontakt | ${site.shortName}`, description, url: "/kontakt", type: "website" },
+  openGraph: { title: `Kontakt | ${site.name}`, description, url: "/kontakt", type: "website" },
 };
 
 const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(

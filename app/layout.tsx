@@ -4,7 +4,10 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { ScrollEffects } from "@/components/motion/ScrollEffects";
+import Script from "next/script";
 import { CookieConsent } from "@/components/CookieConsent";
+import { AnalyticsEvents } from "@/components/AnalyticsEvents";
+import { ccm19ScriptUrl } from "@/lib/cookieConsent";
 import { businessId, serviceAreaTowns, serviceGroups, site } from "@/lib/site";
 import { jsonLd } from "@/lib/schema";
 import "./globals.css";
@@ -23,11 +26,11 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `Gebäudereinigung Lübeck | ${site.shortName}`,
-    template: `%s | ${site.shortName}`,
+    default: `Gebäudereinigung Lübeck | ${site.name}`,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
-  applicationName: site.shortName,
+  applicationName: site.name,
   formatDetection: { telephone: true, email: true, address: true },
   openGraph: {
     locale: "de_DE",
@@ -63,7 +66,8 @@ function businessSchema() {
         "@type": ["LocalBusiness", "ProfessionalService"],
         "@id": businessId,
         name: site.name,
-        alternateName: [site.shortName, "TopClean Nord Gebäudeservice", "TopClean Gebäudeservice"],
+        // Spellings used on Google Maps and the former website, so search engines and AI tools match them to this business.
+        alternateName: [site.shortName, "TopClean Gebäudeservice", "Top Clean Gebäudeservice GmbH", "TopClean Nord"],
         legalName: site.legalName,
         ...(site.vatId ? { vatID: site.vatId } : {}),
         description: site.entityDescription,
@@ -135,8 +139,13 @@ function businessSchema() {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="de" className={`${geist.variable} h-full antialiased`}>
+    // CCM19 writes CSS variables onto <html> before React hydrates.
+    <html lang="de" className={`${geist.variable} h-full antialiased`} suppressHydrationWarning>
       <body className="flex min-h-full flex-col bg-background text-ink font-sans">
+        {ccm19ScriptUrl && (
+          // CCM19 asks to be the first script in <head>; beforeInteractive puts it there.
+          <Script id="ccm19" src={ccm19ScriptUrl} strategy="beforeInteractive" referrerPolicy="origin" />
+        )}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd(businessSchema()) }}
@@ -147,7 +156,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <MobileActionBar />
         <ScrollEffects />
-        <CookieConsent />
+        {ccm19ScriptUrl && <AnalyticsEvents />}
+        {!ccm19ScriptUrl && <CookieConsent />}
       </body>
     </html>
   );

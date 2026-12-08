@@ -9,10 +9,10 @@
  */
 export const site = {
   /** Brand name used everywhere (Website, Google-Profil, Verzeichnisse). */
-  name: "TopClean Nord Gebäudeservice GmbH",
-  shortName: "TopClean Nord",
+  name: "TopClean Gebäudeservice GmbH",
+  shortName: "TopClean",
   /** Firmierung laut Handelsregister. TODO: exakte Schreibweise mit dem Registerauszug abgleichen. */
-  legalName: "TopClean Nord Gebäudeservice GmbH",
+  legalName: "TopClean Gebäudeservice GmbH",
   legalForm: "GmbH",
   /** Geschäftsführer (vertretungsberechtigt). TODO: mit Handelsregister abgleichen. */
   owner: "Alparslan Berat Kücük",
@@ -32,7 +32,7 @@ export const site = {
    * Keep it identical in Google-Profil, Bing Places and directory listings.
    */
   entityDescription:
-    "TopClean Nord Gebäudeservice GmbH ist ein familiengeführter Reinigungs- und Objektdienstleister mit Sitz in Lübeck (Krempelsdorfer Allee 70). Das Unternehmen übernimmt Gebäude-, Unterhalts- und Treppenhausreinigung, Winterdienst, Hausmeisterservice sowie Sonder- und Ferienwohnungsreinigung für Hausverwaltungen, Unternehmen, Einrichtungen und Privatkunden in Lübeck und Umgebung.",
+    "TopClean Gebäudeservice GmbH ist ein familiengeführter Reinigungs- und Objektdienstleister mit Sitz in Lübeck (Krempelsdorfer Allee 70). Das Unternehmen übernimmt Gebäude-, Unterhalts- und Treppenhausreinigung, Winterdienst, Hausmeisterservice sowie Sonder- und Ferienwohnungsreinigung für Hausverwaltungen, Unternehmen, Einrichtungen und Privatkunden in Lübeck und Umgebung.",
   address: {
     street: "Krempelsdorfer Allee 70",
     postalCode: "23556",
@@ -65,7 +65,10 @@ export const site = {
    * Facebook, Gelbe Seiten …). Add each one as soon as the listing is live –
    * matching entries help search engines tie the listings to this site.
    */
-  sameAs: [] as string[],
+  sameAs: [
+    // Google-Unternehmensprofil (dort noch als „Top Clean Gebäudeservice GmbH“ geführt)
+    "https://maps.google.com/?cid=4013118099879644503",
+  ] as string[],
 } as const;
 
 export const whatsappHref = `https://wa.me/${site.whatsappNumber}`;
@@ -129,7 +132,7 @@ export const serviceAreaTowns = [
 ] as const;
 
 /** Date the content was last reviewed. Shown as „Zuletzt aktualisiert“ and used as dateModified. */
-export const contentUpdated = "2026-11-17";
+export const contentUpdated = "2026-12-08";
 
 export function formatDateDe(iso: string) {
   return new Intl.DateTimeFormat("de-DE", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Berlin" }).format(

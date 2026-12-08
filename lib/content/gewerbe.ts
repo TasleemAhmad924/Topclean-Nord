@@ -17,10 +17,10 @@ export const gewerbePages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was umfasst Gebäudereinigung?",
       text:
-        "Gebäudereinigung ist der Oberbegriff für die regelmäßige Unterhaltsreinigung und für Sonderreinigungen wie Grund-, Glas- oder Bauendreinigung. TopClean Nord Gebäudeservice GmbH übernimmt beides in Lübeck und Umgebung – für Unternehmen, Praxen, Kitas, Schulen, Hotels und Wohnanlagen. Umfang und Intervall legen wir nach einer Objektaufnahme fest.",
+        "Gebäudereinigung ist der Oberbegriff für die regelmäßige Unterhaltsreinigung und für Sonderreinigungen wie Grund-, Glas- oder Bauendreinigung. Die TopClean Gebäudeservice GmbH übernimmt beides in Lübeck und Umgebung – für Unternehmen, Praxen, Kitas, Schulen, Hotels und Wohnanlagen. Umfang und Intervall legen wir nach einer Objektaufnahme fest.",
     },
     scope: {
-      title: "Welche Leistungen bietet TopClean Nord in der Gebäudereinigung?",
+      title: "Welche Leistungen bietet die TopClean Gebäudeservice GmbH in der Gebäudereinigung?",
       points: [
         "Unterhaltsreinigung im festen Rhythmus",
         "Büro-, Praxis-, Kita- und Schulreinigung",
@@ -64,7 +64,7 @@ export const gewerbePages: Record<string, ServicePageContent> = {
           "Das hängt von Fläche, Nutzung, Intervall und Ausstattung ab. Feste Preise ohne Objektaufnahme wären unseriös – nach einem kurzen Termin oder anhand von Grundriss und Fotos erhalten Sie ein Angebot.",
       },
       {
-        question: "Für welche Objekte bietet TopClean Nord Gebäudereinigung an?",
+        question: "Für welche Objekte bietet die TopClean Gebäudeservice GmbH Gebäudereinigung an?",
         answer:
           "Für Büros, Praxen, Kitas, Schulen, Hotels, Fitnessstudios, Ladenlokale und Wohnanlagen in Lübeck und Umgebung.",
       },
@@ -74,8 +74,8 @@ export const gewerbePages: Record<string, ServicePageContent> = {
           "Zu Zeiten, die zum Betrieb passen – vor Öffnung, nach Feierabend oder im laufenden Betrieb. Die Zeitfenster legen wir vor dem Start fest.",
       },
       {
-        question: "Ist TopClean Nord ein Familienbetrieb?",
-        answer: "Ja. TopClean Nord Gebäudeservice GmbH ist ein familiengeführtes Unternehmen mit Sitz in der Krempelsdorfer Allee 70 in Lübeck.",
+        question: "Ist die TopClean Gebäudeservice GmbH ein Familienbetrieb?",
+        answer: "Ja. Die TopClean Gebäudeservice GmbH ist ein familiengeführtes Unternehmen mit Sitz in der Krempelsdorfer Allee 70 in Lübeck.",
       },
       {
         question: "Wie bekomme ich ein Angebot?",
@@ -103,7 +103,7 @@ export const gewerbePages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was ist Unterhaltsreinigung?",
       text:
-        "Unterhaltsreinigung ist die regelmäßige Reinigung eines Gebäudes im laufenden Betrieb, zum Beispiel täglich, mehrmals pro Woche oder wöchentlich. Sie umfasst typischerweise Böden, Arbeitsflächen, Sanitärräume, Küchen und das Leeren der Abfallbehälter. TopClean Nord übernimmt Unterhaltsreinigung in Lübeck nach einem schriftlichen Leistungsplan.",
+        "Unterhaltsreinigung ist die regelmäßige Reinigung eines Gebäudes im laufenden Betrieb, zum Beispiel täglich, mehrmals pro Woche oder wöchentlich. Sie umfasst typischerweise Böden, Arbeitsflächen, Sanitärräume, Küchen und das Leeren der Abfallbehälter. Die TopClean Gebäudeservice GmbH übernimmt Unterhaltsreinigung in Lübeck nach einem schriftlichen Leistungsplan.",
     },
     scope: {
       title: "Was gehört zur Unterhaltsreinigung?",
@@ -149,7 +149,7 @@ export const gewerbePages: Record<string, ServicePageContent> = {
           "Die Unterhaltsreinigung erfolgt regelmäßig im laufenden Betrieb. Die Grundreinigung ist eine intensive Reinigung in größeren Abständen, etwa ein- bis zweimal im Jahr.",
       },
       {
-        question: "Bringt TopClean Nord Reinigungsmittel und Geräte mit?",
+        question: "Bringt die TopClean Gebäudeservice GmbH Reinigungsmittel und Geräte mit?",
         answer: "Ja. Reinigungsmittel und Geräte stellen wir. Verbrauchsmaterial wie Papier und Seife regeln wir im Angebot.",
       },
       {
@@ -183,7 +183,7 @@ export const gewerbePages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was umfasst eine professionelle Büroreinigung?",
       text:
-        "Eine Büroreinigung umfasst die regelmäßige Reinigung von Arbeitsplätzen, Besprechungsräumen, Teeküchen, Sanitärräumen und Fluren. TopClean Nord reinigt Büros in Lübeck vor oder nach den Bürozeiten nach einem festen Leistungsplan. Häufigkeit und Umfang richten sich nach Mitarbeiterzahl und Nutzung.",
+        "Eine Büroreinigung umfasst die regelmäßige Reinigung von Arbeitsplätzen, Besprechungsräumen, Teeküchen, Sanitärräumen und Fluren. Die TopClean Gebäudeservice GmbH reinigt Büros in Lübeck vor oder nach den Bürozeiten nach einem festen Leistungsplan. Häufigkeit und Umfang richten sich nach Mitarbeiterzahl und Nutzung.",
     },
     scope: {
       title: "Was wird bei der Büroreinigung gereinigt?",
@@ -254,7 +254,7 @@ export const gewerbePages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was ist bei der Praxisreinigung anders als bei der Büroreinigung?",
       text:
-        "In Praxen gelten höhere Hygieneanforderungen: Flächen werden nach dem Hygieneplan der Praxis gereinigt, oft mit getrennten Tüchern je Bereich und festgelegten Mitteln. TopClean Nord reinigt Wartezimmer, Behandlungsräume, Empfang und Sanitärräume in Lübeck außerhalb der Sprechzeiten. Die Desinfektion medizinischer Geräte und Instrumente bleibt Aufgabe des Praxisteams.",
+        "In Praxen gelten höhere Hygieneanforderungen: Flächen werden nach dem Hygieneplan der Praxis gereinigt, oft mit getrennten Tüchern je Bereich und festgelegten Mitteln. Die TopClean Gebäudeservice GmbH reinigt Wartezimmer, Behandlungsräume, Empfang und Sanitärräume in Lübeck außerhalb der Sprechzeiten. Die Desinfektion medizinischer Geräte und Instrumente bleibt Aufgabe des Praxisteams.",
     },
     scope: {
       title: "Welche Bereiche werden in der Praxis gereinigt?",
@@ -322,7 +322,7 @@ export const gewerbePages: Record<string, ServicePageContent> = {
     answer: {
       question: "Worauf kommt es bei der Kita-Reinigung an?",
       text:
-        "Kitas sind Gemeinschaftseinrichtungen und brauchen nach § 36 Infektionsschutzgesetz einen Hygieneplan. Die Reinigung muss diesen Plan umsetzen: Waschräume, Wickelbereiche und Küchen täglich, Gruppenräume und Böden im vereinbarten Rhythmus. TopClean Nord reinigt Kitas in Lübeck nach Betreuungsschluss und stimmt Mittel und Abläufe mit Träger und Leitung ab.",
+        "Kitas sind Gemeinschaftseinrichtungen und brauchen nach § 36 Infektionsschutzgesetz einen Hygieneplan. Die Reinigung muss diesen Plan umsetzen: Waschräume, Wickelbereiche und Küchen täglich, Gruppenräume und Böden im vereinbarten Rhythmus. Die TopClean Gebäudeservice GmbH reinigt Kitas in Lübeck nach Betreuungsschluss und stimmt Mittel und Abläufe mit Träger und Leitung ab.",
     },
     scope: {
       title: "Was wird in der Kita gereinigt?",
@@ -391,7 +391,7 @@ export const gewerbePages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was gehört zur Schulreinigung?",
       text:
-        "Zur Schulreinigung gehören die tägliche Reinigung von Sanitärräumen und Kontaktflächen sowie die regelmäßige Reinigung von Klassenräumen, Fluren, Treppenhäusern und Fachräumen. Schulen sind Gemeinschaftseinrichtungen und brauchen nach § 36 Infektionsschutzgesetz einen Hygieneplan. TopClean Nord reinigt Schulen in Lübeck nach Unterrichtsschluss und nutzt die Ferien für Grundreinigungen.",
+        "Zur Schulreinigung gehören die tägliche Reinigung von Sanitärräumen und Kontaktflächen sowie die regelmäßige Reinigung von Klassenräumen, Fluren, Treppenhäusern und Fachräumen. Schulen sind Gemeinschaftseinrichtungen und brauchen nach § 36 Infektionsschutzgesetz einen Hygieneplan. Die TopClean Gebäudeservice GmbH reinigt Schulen in Lübeck nach Unterrichtsschluss und nutzt die Ferien für Grundreinigungen.",
     },
     scope: {
       title: "Was wird in der Schule gereinigt?",
@@ -460,10 +460,10 @@ export const gewerbePages: Record<string, ServicePageContent> = {
     answer: {
       question: "Welche Bereiche umfasst die Hotelreinigung?",
       text:
-        "Die Hotelreinigung umfasst die Zimmerreinigung bei Abreise und während des Aufenthalts sowie die Reinigung öffentlicher Bereiche wie Lobby, Flure, Frühstücksraum und Sanitäranlagen. TopClean Nord übernimmt diese Aufgaben für Hotels und Pensionen in Lübeck und Travemünde – vollständig oder als Unterstützung des eigenen Teams in der Saison. Umfang und Einsatzzeiten richten sich nach Belegung und Check-out.",
+        "Die Hotelreinigung umfasst die Zimmerreinigung bei Abreise und während des Aufenthalts sowie die Reinigung öffentlicher Bereiche wie Lobby, Flure, Frühstücksraum und Sanitäranlagen. Die TopClean Gebäudeservice GmbH übernimmt diese Aufgaben für Hotels und Pensionen in Lübeck und Travemünde – vollständig oder als Unterstützung des eigenen Teams in der Saison. Umfang und Einsatzzeiten richten sich nach Belegung und Check-out.",
     },
     scope: {
-      title: "Was übernimmt TopClean Nord im Hotel?",
+      title: "Was übernimmt die TopClean Gebäudeservice GmbH im Hotel?",
       points: [
         "Zimmerreinigung bei Abreise (Check-out)",
         "Zwischenreinigung bei Bleibegästen nach Absprache",
@@ -505,7 +505,7 @@ export const gewerbePages: Record<string, ServicePageContent> = {
         answer: "Das hängt von Zimmerzahl und Saison ab. Planbar ist es mit einer Abreiseliste am Vortag.",
       },
       {
-        question: "Welche Angaben braucht TopClean Nord?",
+        question: "Welche Angaben braucht die TopClean Gebäudeservice GmbH?",
         answer: "Zimmerzahl und -arten, typische Belegung, Check-out- und Check-in-Zeiten, öffentliche Bereiche und gewünschte Leistungen.",
       },
     ],
@@ -529,7 +529,7 @@ export const gewerbePages: Record<string, ServicePageContent> = {
     answer: {
       question: "Was ist bei der Reinigung eines Fitnessstudios wichtig?",
       text:
-        "In Fitnessstudios entstehen Feuchtigkeit und viele Kontaktflächen: Duschen, Umkleiden und Sanitärbereiche brauchen tägliche Reinigung, Griffe und Polster der Geräte eine regelmäßige Reinigung mit geeigneten Mitteln. TopClean Nord reinigt Studios in Lübeck außerhalb der Stoßzeiten. Bodenbeläge wie Gummi- oder Sportböden reinigen wir nach Herstellervorgaben.",
+        "In Fitnessstudios entstehen Feuchtigkeit und viele Kontaktflächen: Duschen, Umkleiden und Sanitärbereiche brauchen tägliche Reinigung, Griffe und Polster der Geräte eine regelmäßige Reinigung mit geeigneten Mitteln. Die TopClean Gebäudeservice GmbH reinigt Studios in Lübeck außerhalb der Stoßzeiten. Bodenbeläge wie Gummi- oder Sportböden reinigen wir nach Herstellervorgaben.",
     },
     scope: {
       title: "Was wird im Fitnessstudio gereinigt?",

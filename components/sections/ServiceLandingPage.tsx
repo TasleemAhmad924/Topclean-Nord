@@ -13,11 +13,6 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
   const url = `${site.url}${page.canonical}`;
   const updated = page.updated ?? contentUpdated;
   const process = page.process ?? defaultProcess;
-  const breadcrumbItems = [
-    { label: "Startseite", href: "/" },
-    ...(page.breadcrumb ? [page.breadcrumb] : [{ label: "Leistungen", href: "/leistungen" }]),
-    { label: page.service, href: page.canonical },
-  ];
 
   const graph = {
     "@context": "https://schema.org",
@@ -26,12 +21,11 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
         "@type": "WebPage",
         "@id": `${url}#webpage`,
         url,
-        name: `${page.metaTitle} | ${site.shortName}`,
+        name: `${page.metaTitle} | ${site.name}`,
         description: page.metaDescription,
         inLanguage: "de-DE",
         isPartOf: { "@id": `${site.url}/#website` },
         about: { "@id": `${url}#service` },
-        breadcrumb: { "@id": `${url}#breadcrumb` },
         dateModified: updated,
         ...(page.image ? { primaryImageOfPage: `${site.url}${page.image.src}` } : {}),
       },
@@ -47,16 +41,6 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
           ? [{ "@type": "City", name: "Hamburg" }]
           : serviceAreaTowns.map((name) => ({ "@type": "City", name })),
         audience: page.audiences.map((audienceType) => ({ "@type": "Audience", audienceType })),
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${url}#breadcrumb`,
-        itemListElement: breadcrumbItems.map((item, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: item.label,
-          item: `${site.url}${item.href}`,
-        })),
       },
       {
         "@type": "FAQPage",
@@ -79,27 +63,13 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(graph) }} />
 
-      <nav className="page-width service-breadcrumbs" aria-label="Brotkrumennavigation">
-        <ol>
-          {breadcrumbItems.map((item, index) => (
-            <li key={`${item.href}-${index}`}>
-              {index < breadcrumbItems.length - 1 ? (
-                <Link href={item.href}>{item.label}</Link>
-              ) : (
-                <span aria-current="page">{item.label}</span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
-
       <header className="page-width service-hero">
         <div className="service-hero-copy">
           <h1>{page.displayTitle ?? page.title}</h1>
           <p className="service-hero-lead">{page.lead}</p>
           <div className="hero-actions">
             <Link className="action-link action-link-primary" href="/kontakt">
-              Angebot anfragen <ArrowUpRight aria-hidden size={18} strokeWidth={1.75} />
+              Angebot anfordern <ArrowUpRight aria-hidden size={18} strokeWidth={1.75} />
             </Link>
             <a className="action-link action-link-text" href={phoneHref}>
               <Phone aria-hidden size={16} strokeWidth={1.75} /> {site.phoneDisplay}
@@ -219,7 +189,7 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
       </div>
 
       <section className="service-area page-width" aria-labelledby="service-area-heading">
-        <h2 id="service-area-heading" data-reveal="head">Wo ist TopClean Nord im Einsatz?</h2>
+        <h2 id="service-area-heading" data-reveal="head">Wo ist die TopClean Gebäudeservice GmbH im Einsatz?</h2>
         <ul>
           {page.locations.map((location) => <li key={location}>{location}</li>)}
         </ul>

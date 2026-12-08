@@ -5,13 +5,13 @@ import { jsonLd } from "@/lib/schema";
 import { businessId, serviceGroups, site } from "@/lib/site";
 
 const description =
-  "Alle Leistungen von TopClean Nord in Lübeck: Gebäude-, Unterhalts- und Treppenhausreinigung, Winterdienst, Hausmeisterservice, Sonder- und Ferienreinigung.";
+  "Leistungen der TopClean Gebäudeservice GmbH in Lübeck: Gebäude-, Unterhalts- und Treppenhausreinigung, Winterdienst, Hausmeister, Ferienwohnungen.";
 
 export const metadata: Metadata = {
   title: "Leistungen: Reinigung & Objektservice Lübeck",
   description,
   alternates: { canonical: "/leistungen" },
-  openGraph: { title: `Leistungen | ${site.shortName}`, description, url: "/leistungen", type: "website" },
+  openGraph: { title: `Leistungen | ${site.name}`, description, url: "/leistungen", type: "website" },
 };
 
 const groupIds = ["immobilien", "gewerbe", "sonderreinigung"];
@@ -20,7 +20,7 @@ export default function ServicesPage() {
   const list = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "Leistungen von TopClean Nord Gebäudeservice GmbH",
+    name: "Leistungen der TopClean Gebäudeservice GmbH",
     itemListElement: serviceGroups
       .flatMap((group) => group.items)
       .map((item, index) => ({

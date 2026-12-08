@@ -6,13 +6,13 @@ import { jsonLd } from "@/lib/schema";
 import { site } from "@/lib/site";
 
 const description =
-  "Ratgeber zu Winterdienst, Treppenhausreinigung, Nebenkosten und Gebäudereinigung in Lübeck – sachlich erklärt mit Quellen. Von TopClean Nord.";
+  "Ratgeber der TopClean Gebäudeservice GmbH: Winterdienst, Treppenhaus, Nebenkosten und Gebäudereinigung in Lübeck – sachlich erklärt, mit Quellen.";
 
 export const metadata: Metadata = {
   title: "Ratgeber Reinigung & Objektservice Lübeck",
   description,
   alternates: { canonical: "/ratgeber" },
-  openGraph: { title: `Ratgeber | ${site.shortName}`, description, url: "/ratgeber", type: "website" },
+  openGraph: { title: `Ratgeber | ${site.name}`, description, url: "/ratgeber", type: "website" },
 };
 
 export default function GuidesPage() {

@@ -8,10 +8,10 @@ export const propertyStoryPanels: StoryPanel[] = [
     summary: "Treppenhäuser, Flure und Eingänge im festen Intervall – für ein Haus oder den ganzen Bestand.",
     points: ["Stufen & Podeste", "Geländer & Eingänge", "Intervalle je Objekt"],
     image: {
-      src: "/images/vorher-nachher/treppenhaus-reinigung-luebeck-nachher.jpeg",
-      alt: "Gereinigte Treppenanlage eines Mehrfamilienhauses in Lübeck",
-      caption: "Treppenhaus · Lübeck",
-      position: "center 45%",
+      src: "/images/objektservice/treppenhaus.webp",
+      alt: "Helles Treppenhaus mit Metallgeländer und Backsteinwand",
+      caption: "Treppenhaus",
+      position: "center 60%",
     },
   },
   {
@@ -21,10 +21,10 @@ export const propertyStoryPanels: StoryPanel[] = [
     summary: "Betreuung von Außenanlagen und Gemeinschaftsflächen mit klaren Zuständigkeiten.",
     points: ["Zuständigkeiten festgelegt", "Zugänge & Meldewege"],
     image: {
-      src: "/images/vorher-nachher/balkon-reinigung-luebeck-nachher.jpeg",
-      alt: "Gepflegte Balkonfläche in Lübeck nach der Reinigung",
-      caption: "Außenfläche · Lübeck",
-      position: "center 38%",
+      src: "/images/objektservice/hausmeisterservice.webp",
+      alt: "Mitarbeiter mit Laubbläser auf der Rasenfläche einer Wohnanlage",
+      caption: "Außenanlagen",
+      position: "center 50%",
     },
   },
   {
@@ -34,24 +34,41 @@ export const propertyStoryPanels: StoryPanel[] = [
     summary: "Räumen und Streuen von Gehwegen, Zugängen und Zufahrten – vor der Saison geplant.",
     points: ["Wege & Zufahrten", "Einsatzvorgaben vorab"],
     image: {
-      src: "/images/vorher-nachher/garten-treppen-reinigung-luebeck-nachher.jpeg",
-      alt: "Außentreppe und Wege einer Wohnanlage in Lübeck",
-      caption: "Außentreppe & Wege · Lübeck",
-      position: "center 62%",
+      src: "/images/objektservice/winterdienst.webp",
+      alt: "Schneeräumung mit der Schaufel auf einer Zufahrt",
+      caption: "Wege & Zufahrten",
+      position: "center 55%",
     },
   },
   {
     id: "glasreinigung",
-    title: "Glas- und Fensterreinigung",
+    title: "Glas- & Fensterreinigung",
     href: "/glasreinigung",
     summary: "Fenster, Rahmen und Glasflächen – einmalig oder als Teil der laufenden Betreuung.",
     points: ["Glasflächen & Rahmen", "Einmalig oder wiederkehrend"],
     image: {
-      src: "/images/glasreinigung/glasreinigung-luebeck-abzieher.webp",
-      alt: "Reinigung einer Glasfläche mit Abzieher",
+      src: "/images/objektservice/glasreinigung.webp",
+      alt: "Fensterreiniger an der Glasfassade eines Bürogebäudes",
       caption: "Glasflächen & Fassaden",
-      position: "30% 45%",
-      zoom: 1.5,
+      position: "center 96%",
+    },
+  },
+];
+
+/** Homepage only: the Objektservice tabs plus holiday flats (not shown on /hausverwaltungen). */
+export const homeStoryPanels: StoryPanel[] = [
+  ...propertyStoryPanels,
+  {
+    id: "ferienwohnungsreinigung",
+    title: "Ferienwohnungsreinigung",
+    href: "/ferienwohnungsreinigung",
+    summary: "Endreinigung zwischen Abreise und Anreise – Küche, Bad, Böden und Betten, abgestimmt auf den Belegungsplan.",
+    points: ["Wechseltermine nach Belegung", "Betten & Ausstattung", "Ostsee & Hamburg"],
+    image: {
+      src: "/images/objektservice/ferienwohnung.webp",
+      alt: "Heller Wohn- und Essbereich einer Ferienwohnung mit Terrassentür",
+      caption: "Ferienwohnung",
+      position: "38% 50%",
     },
   },
 ];

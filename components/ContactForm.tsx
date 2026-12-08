@@ -4,8 +4,25 @@ import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
 import { mailHref } from "@/lib/site";
+import { trackEvent } from "@/lib/analytics";
 
 type Status = "idle" | "submitting" | "success" | "error";
+
+/**
+ * Web3Forms (https://web3forms.com) delivers the request by e-mail. The access key is
+ * public by design and must be sent from the browser: the free plan rejects server-side
+ * calls. Form „TopClean Nord Kontaktformular“; NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY overrides it.
+ */
+const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+const WEB3FORMS_ACCESS_KEY =
+  process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY || "3e11a7a0-4e3a-4586-add3-08f10d0244ac";
+
+/** Visible label of the chosen option, so the e-mail reads "Treppenhausreinigung", not a slug. */
+function selectedLabel(form: HTMLFormElement, name: string) {
+  const field = form.elements.namedItem(name);
+  if (!(field instanceof HTMLSelectElement) || !field.value) return "";
+  return field.selectedOptions[0]?.text ?? field.value;
+}
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -18,41 +35,48 @@ export function ContactForm() {
 
     const form = event.currentTarget;
     const data = new FormData(form);
-    // honeypot field – real users never fill a visually-hidden field
-    if (data.get("website")) {
+    const text = (name: string) => String(data.get(name) ?? "").trim();
+
+    if (!WEB3FORMS_ACCESS_KEY) {
       setStatus("error");
-      setErrorMessage("Die Anfrage konnte nicht verarbeitet werden.");
+      setErrorMessage("Das Formular ist gerade nicht erreichbar.");
       return;
     }
 
-    const payload = {
-      service: String(data.get("service") ?? ""),
-      customerType: String(data.get("customerType") ?? ""),
-      location: String(data.get("location") ?? ""),
-      objectCount: String(data.get("objectCount") ?? ""),
-      company: String(data.get("company") ?? ""),
-      name: String(data.get("name") ?? ""),
-      email: String(data.get("email") ?? ""),
-      phone: String(data.get("phone") ?? ""),
-      message: String(data.get("message") ?? ""),
-      consent: data.get("consent") === "on",
+    const service = selectedLabel(form, "service");
+    const name = text("name");
+    const payload: Record<string, string | boolean> = {
+      access_key: WEB3FORMS_ACCESS_KEY,
+      subject: `Anfrage über die Website: ${service} – ${name}`,
+      from_name: "Website topcleannord.de",
+      // Web3Forms spam trap: real visitors never tick the hidden box.
+      botcheck: data.get("botcheck") === "on",
+      name,
+      email: text("email"),
+      Telefon: text("phone"),
+      "Unternehmen / Organisation": text("company"),
+      "Gewünschte Leistung": service,
+      "Objektart / Kundentyp": selectedLabel(form, "customerType"),
+      "Ort / Postleitzahl": text("location"),
+      "Anzahl Objekte": selectedLabel(form, "objectCount"),
+      Nachricht: text("message"),
+      Datenschutz: data.get("consent") === "on" ? "Einwilligung erteilt" : "keine Einwilligung",
     };
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(WEB3FORMS_ENDPOINT, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(payload),
       });
-      if (!res.ok) {
-        const body = await res.json().catch(() => null);
-        throw new Error(body?.error ?? "Senden fehlgeschlagen.");
-      }
+      const body = (await res.json().catch(() => null)) as { success?: boolean } | null;
+      if (!res.ok || !body?.success) throw new Error("send failed");
       setStatus("success");
+      trackEvent("generate_lead", { form: "kontaktformular" });
       form.reset();
-    } catch (error) {
+    } catch {
       setStatus("error");
-      setErrorMessage(error instanceof Error ? error.message : "Senden fehlgeschlagen.");
+      setErrorMessage("Die Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.");
     }
   }
 
@@ -72,10 +96,7 @@ export function ContactForm() {
     >
       <p className="text-xs text-muted">Pflichtfelder sind mit * markiert.</p>
 
-      <div className="hidden" aria-hidden>
-        <label htmlFor="website">Website</label>
-        <input type="text" id="website" name="website" tabIndex={-1} autoComplete="off" />
-      </div>
+      <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" aria-hidden />
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
@@ -88,7 +109,7 @@ export function ContactForm() {
               <option value="treppenhausreinigung">Treppenhausreinigung</option>
               <option value="winterdienst">Winterdienst</option>
               <option value="hausmeisterservice">Hausmeisterservice</option>
-              <option value="glasreinigung">Glas- und Fensterreinigung</option>
+              <option value="glasreinigung">Glas- & Fensterreinigung</option>
             </optgroup>
             <optgroup label="Unternehmen & Einrichtungen">
               <option value="gebaeudereinigung">Gebäudereinigung allgemein</option>
@@ -216,7 +237,7 @@ export function ContactForm() {
       )}
 
       <Button type="submit" disabled={status === "submitting"} className="mt-2 w-full sm:w-auto">
-        {status === "submitting" ? "Wird gesendet…" : "Nachricht senden"}
+        {status === "submitting" ? "Wird gesendet…" : "Anfrage senden"}
       </Button>
     </form>
   );
