@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function ImprintPage() {
   return (
-    <div className="content-page page-width">
+    <div className="content-page page-width motif motif-dots motif-at-tr">
       <header className="content-head">
         <h1>Impressum</h1>
         <p className="page-updated">Angaben gemäß § 5 DDG</p>

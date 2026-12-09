@@ -21,9 +21,9 @@ const policySections = policyHtml.split(/(?=<h2>)/).filter((part) => part.trim()
 
 export default function PrivacyPage() {
   return (
-    <div className="content-page page-width">
+    <div className="content-page page-width motif motif-grid motif-at-tr">
       <header className="content-head">
-        <h1>Datenschutzerklärung</h1>
+        <h1>Datenschutz&shy;erklärung</h1>
         <p className="page-updated">Stand: Dezember 2026</p>
       </header>
       <div className="content-body legal">

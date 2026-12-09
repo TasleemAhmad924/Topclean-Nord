@@ -101,7 +101,7 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
         )}
       </header>
 
-      <section className="service-overview page-width" aria-labelledby="service-answer-title">
+      <section className="service-overview page-width motif motif-dots motif-at-tr" aria-labelledby="service-answer-title">
         <h2 id="service-answer-title" data-reveal="head">{page.answer.question}</h2>
         <p className="service-overview-copy" data-reveal="rise">{page.answer.text}</p>
       </section>
@@ -188,7 +188,7 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
         </section>
       </div>
 
-      <section className="service-area page-width" aria-labelledby="service-area-heading">
+      <section className="service-area page-width motif motif-rings motif-at-r" aria-labelledby="service-area-heading">
         <h2 id="service-area-heading" data-reveal="head">Wo ist die Top Clean Gebäudeservice GmbH im Einsatz?</h2>
         <ul data-reveal="stagger">
           {page.locations.map((location) => <li key={location}>{location}</li>)}
@@ -209,7 +209,7 @@ export function ServiceLandingPage({ page }: { page: ServicePageContent }) {
         </div>
       </section>
 
-      <section className="service-page-cta" aria-labelledby="service-cta-title">
+      <section className="service-page-cta motif motif-grid motif-dark motif-at-bl" aria-labelledby="service-cta-title">
         <div className="page-width service-page-cta-inner">
           <div>
             <h2 id="service-cta-title" data-reveal="head">Lassen Sie uns über Ihr Objekt sprechen.</h2>

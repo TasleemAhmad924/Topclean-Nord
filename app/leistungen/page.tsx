@@ -31,7 +31,7 @@ export default function ServicesPage() {
   };
 
   return (
-    <div className="content-page page-width">
+    <div className="content-page page-width motif motif-grid motif-at-tr">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(list) }} />
       <header className="content-head">
         <h1>Leistungen: Gebäudereinigung und Objektservice in Lübeck</h1>

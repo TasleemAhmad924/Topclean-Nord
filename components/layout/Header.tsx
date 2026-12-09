@@ -4,7 +4,7 @@ import { useEffect, useState, type CSSProperties } from "react";
 import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { serviceGroups, site, phoneHref } from "@/lib/site";
 
 const navLinks = [
@@ -42,11 +42,17 @@ export function Header() {
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") setMobileOpen(false);
     };
+    // The contact bar stays visible under the open menu; using it closes the menu.
+    const closeOnActionBar = (event: MouseEvent) => {
+      if (event.target instanceof Element && event.target.closest(".mobile-action-bar")) setMobileOpen(false);
+    };
 
     document.addEventListener("keydown", closeOnEscape);
+    document.addEventListener("click", closeOnActionBar);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", closeOnEscape);
+      document.removeEventListener("click", closeOnActionBar);
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
@@ -95,7 +101,6 @@ export function Header() {
           aria-controls="mobile-navigation"
           onClick={() => setMobileOpen((open) => !open)}
         >
-          <span>{mobileOpen ? "Schließen" : "Menü"}</span>
           <span className={`menu-glyph${mobileOpen ? " is-open" : ""}`} aria-hidden>
             <i />
             <i />
@@ -119,24 +124,28 @@ export function Header() {
           ))}
         </nav>
         <div className="mobile-nav-services">
+          <p className="mobile-nav-label">Alle Leistungen</p>
           {serviceGroups.map((group) => (
-            <div key={group.title}>
-              <p>{group.title}</p>
+            <details key={group.title} open={group.items.some((item) => item.href === pathname)}>
+              <summary>
+                <ChevronDown aria-hidden size={18} strokeWidth={1.75} className="mobile-nav-chevron" />
+                {group.title}
+              </summary>
               <ul>
                 {group.items.map((item) => (
                   <li key={item.href}>
-                    <Link href={item.href} onClick={closeMenu}>{item.label}</Link>
+                    <Link
+                      href={item.href}
+                      onClick={closeMenu}
+                      aria-current={pathname === item.href ? "page" : undefined}
+                    >
+                      {item.label}
+                    </Link>
                   </li>
                 ))}
               </ul>
-            </div>
+            </details>
           ))}
-        </div>
-        <div className="mobile-nav-contact">
-          <a href={phoneHref}>{site.phoneDisplay}</a>
-          <Link href="/#kontakt" className="action-link action-link-primary" onClick={closeMenu}>
-            Angebot anfordern <ArrowUpRight aria-hidden size={16} strokeWidth={1.75} />
-          </Link>
         </div>
       </div>
     </header>

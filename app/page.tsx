@@ -215,7 +215,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="winterdienst" className="winter" aria-labelledby="winter-title">
+      <section id="winterdienst" className="winter motif motif-dots motif-at-br" aria-labelledby="winter-title">
         <div className="page-width winter-layout">
           <div className="winter-copy">
             <h2 id="winter-title" data-reveal="head">Winterdienst in Lübeck – geplant, bevor es glatt wird.</h2>
@@ -254,7 +254,7 @@ export default function Home() {
         />
       </div>
 
-      <section id="referenzen" className="references page-width" aria-labelledby="references-title">
+      <section id="referenzen" className="references page-width motif motif-grid motif-at-tr" aria-labelledby="references-title">
         <div className="references-head">
           <h2 id="references-title" data-reveal="head">Vorher. Nachher. Aus Lübeck.</h2>
           <p>Echte Aufträge, keine Symbolbilder.</p>
@@ -317,7 +317,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="process" aria-labelledby="process-title">
+      <section className="process motif motif-dots motif-dark motif-at-tr" aria-labelledby="process-title">
         <div className="page-width">
           <div className="process-head">
             <h2 id="process-title" data-reveal="head">Von der Anfrage zur laufenden Betreuung</h2>
@@ -367,7 +367,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section id="kontakt" className="contact" aria-labelledby="contact-title">
+      <section id="kontakt" className="contact motif motif-grid motif-dark motif-at-bl" aria-labelledby="contact-title">
         <div className="page-width contact-layout">
           <div className="contact-copy">
             <h2 id="contact-title" data-reveal="head">Was braucht Ihr Objekt?</h2>

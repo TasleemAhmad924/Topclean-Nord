@@ -92,8 +92,8 @@ h2 {
   position: sticky;
   top: 0;
   background: color-mix(in srgb, var(--background) 92%, transparent);
-  backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
 }
 
 /* ---------- reveal system ---------- */
@@ -1720,35 +1720,6 @@ a {
     color: var(--brand);
   }
 
-  .mobile-nav-services {
-    display: grid;
-    gap: 22px;
-    margin-top: 28px;
-  }
-
-  .mobile-nav-services p {
-    margin: 0 0 8px;
-    color: var(--brand);
-    font-size: 13px;
-    font-weight: 700;
-  }
-
-  .mobile-nav-services ul {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px 18px;
-    margin: 0;
-    padding: 0;
-  }
-
-  .mobile-nav-services a {
-    display: inline-block;
-    padding-block: 6px;
-    font-size: 16px;
-    font-weight: 500;
-  }
-
   .mobile-action-bar {
     position: fixed;
     inset: auto 0 0;
@@ -2423,8 +2394,8 @@ h2 {
   padding: 22px 24px;
   border: 1px solid rgba(255, 255, 255, 0.22);
   background: rgba(16, 47, 71, 0.42);
-  backdrop-filter: blur(18px) saturate(1.2);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
   box-shadow: 0 24px 48px -24px rgba(8, 24, 38, 0.6);
   color: white;
 }
@@ -2581,8 +2552,8 @@ h2 {
     z-index: -1;
     display: block;
     background: rgba(240, 244, 242, 0.42);
-    backdrop-filter: blur(30px) saturate(0.6) brightness(1.08);
     -webkit-backdrop-filter: blur(30px) saturate(0.6) brightness(1.08);
+    backdrop-filter: blur(30px) saturate(0.6) brightness(1.08);
     mask-image: linear-gradient(90deg, transparent 42%, #000 58%);
     mask-size: 300% 100%;
     mask-repeat: no-repeat;
@@ -2924,8 +2895,8 @@ h2 {
   padding: 22px;
   border: 1px solid rgba(255, 255, 255, 0.18);
   background: rgba(16, 47, 71, 0.55);
-  backdrop-filter: blur(18px) saturate(1.2);
   -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
   box-shadow: 0 24px 48px -24px rgba(8, 24, 38, 0.7);
 }
 
@@ -3167,8 +3138,8 @@ h2 {
     border: 0;
     border-top: 2px solid var(--brand-tint);
     background: rgba(255, 255, 255, 0.06);
-    backdrop-filter: none;
     -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     box-shadow: none;
   }
 }
@@ -3207,8 +3178,8 @@ blockquote {
   top: 0;
   z-index: 100;
   background: var(--background);
-  backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   transition:
     transform 280ms var(--arrive),
     background-color 240ms ease,
@@ -3224,8 +3195,8 @@ blockquote {
 
 .site-header.is-scrolled {
   background: color-mix(in srgb, var(--background) 86%, transparent);
-  backdrop-filter: blur(16px) saturate(1.4);
   -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  backdrop-filter: blur(16px) saturate(1.4);
   box-shadow: 0 8px 24px -20px rgba(16, 47, 71, 0.35);
 }
 
@@ -3304,8 +3275,7 @@ blockquote {
   }
 
   .mobile-nav.is-open .mobile-nav-links a,
-  .mobile-nav.is-open .mobile-nav-services,
-  .mobile-nav.is-open .mobile-nav-contact {
+  .mobile-nav.is-open .mobile-nav-services {
     animation: menu-item-in 360ms var(--arrive) both;
   }
 
@@ -3315,10 +3285,6 @@ blockquote {
 
   .mobile-nav.is-open .mobile-nav-services {
     animation-delay: 260ms;
-  }
-
-  .mobile-nav.is-open .mobile-nav-contact {
-    animation-delay: 300ms;
   }
 
   @keyframes menu-in {
@@ -4303,5 +4269,374 @@ blockquote {
   /* the logo mark alone carries the brand here; the full name returns from 1100px */
   .brand-wordmark {
     display: none;
+  }
+}
+
+/* =====================================================================
+   Line-art pass – the sections carry a drawn motif in the same stroke
+   language as the service-radius rings (1px brand lines, low alpha,
+   fading out towards the text), alternating with calm plain sections.
+   No colour gradients behind content; motifs are static.
+   ===================================================================== */
+
+/* flat fields instead of colour washes */
+.winter {
+  background: var(--mist);
+}
+
+.home-faq {
+  background: var(--mist);
+}
+
+.review,
+.reviews {
+  background: var(--surface);
+}
+
+.process,
+.contact {
+  background: var(--brand-darker);
+}
+
+/* Winterdienst stays a calm plain field (motif to be chosen) */
+.winter::before {
+  content: none;
+}
+
+/* =====================================================================
+   Section motifs – the three approved line styles:
+   rings (A), dot grid (B) and floor-plan grid (C).
+   Use .motif plus one style class on a section and one origin class.
+   The fade is in px, so a motif reads the same on short and tall
+   sections; .motif-dark switches the ink to mint for navy bands.
+   ===================================================================== */
+.motif {
+  --motif-at: 100% 0%;
+  --motif-solid: 170px;
+  --motif-fade: 640px;
+  --motif-ink: rgb(25 76 114 / 0.14);
+  --motif-ink-soft: rgb(25 76 114 / 0.065);
+  --motif-dot: rgb(25 76 114 / 0.32);
+  position: relative;
+  isolation: isolate;
+}
+
+.motif-dark {
+  --motif-ink: rgb(168 217 206 / 0.17);
+  --motif-ink-soft: rgb(168 217 206 / 0.075);
+  --motif-dot: rgb(168 217 206 / 0.36);
+}
+
+.motif-at-tr { --motif-at: 100% 0%; }
+.motif-at-br { --motif-at: 100% 100%; }
+.motif-at-bl { --motif-at: 0% 100%; }
+.motif-at-r { --motif-at: 86% 50%; }
+
+.motif::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  -webkit-mask-image: radial-gradient(circle at var(--motif-at), #000 0 var(--motif-solid), transparent var(--motif-fade));
+  mask-image: radial-gradient(circle at var(--motif-at), #000 0 var(--motif-solid), transparent var(--motif-fade));
+}
+
+.motif-rings::after {
+  background: repeating-radial-gradient(circle at var(--motif-at), transparent 0 55px, var(--motif-ink) 55px 56px);
+}
+
+.motif-dots::after {
+  background: radial-gradient(circle, var(--motif-dot) 1.2px, transparent 1.7px) 0 0 / 22px 22px;
+}
+
+.motif-grid::after {
+  background-image:
+    linear-gradient(to right, var(--motif-ink) 1px, transparent 0),
+    linear-gradient(to bottom, var(--motif-ink) 1px, transparent 0),
+    linear-gradient(to right, var(--motif-ink-soft) 1px, transparent 0),
+    linear-gradient(to bottom, var(--motif-ink-soft) 1px, transparent 0);
+  background-size: 224px 224px, 224px 224px, 56px 56px, 56px 56px;
+  background-position: var(--motif-at);
+}
+
+@media (max-width: 820px) {
+  .motif {
+    --motif-solid: 90px;
+    --motif-fade: 380px;
+  }
+
+  /* bottom-left origins sit under stacked content on phones; use the free top-right corner */
+  .motif-at-bl,
+  .motif-at-r {
+    --motif-at: 100% 0%;
+  }
+
+  .motif-rings::after {
+    background: repeating-radial-gradient(circle at var(--motif-at), transparent 0 42px, var(--motif-ink) 42px 43px);
+  }
+
+  .motif-grid::after {
+    background-size: 160px 160px, 160px 160px, 40px 40px, 40px 40px;
+  }
+}
+
+/* burger: icon only, 44px tap target, glyph aligned to the content edge */
+@media (max-width: 820px) {
+  .menu-toggle {
+    min-width: 44px;
+    justify-content: center;
+    margin-right: -11px;
+  }
+}
+
+/* =====================================================================
+   Phone pass – 44px touch targets, no sideways overflow, clear of the
+   fixed action bar and the CCM19 settings button.
+   ===================================================================== */
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+}
+
+/* grid sections in the content pages: let a long URL wrap instead of widening the track */
+.content-page section > * {
+  min-width: 0;
+}
+
+@media (max-width: 820px) {
+  /* footer: every link is a full-height row */
+  .footer-column ul {
+    gap: 0;
+  }
+
+  .footer-column a,
+  .footer-heading a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .footer-heading {
+    margin-bottom: 4px;
+  }
+
+  .footer-nap {
+    gap: 0;
+  }
+
+  .footer-nap strong {
+    margin-bottom: 2px;
+  }
+
+  .footer-nap a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  .footer-nap span + a {
+    margin-top: 6px;
+  }
+
+  .footer-bottom ul {
+    gap: 0 20px;
+  }
+
+  .footer-bottom a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+  }
+
+  /* focused fields scroll clear of the fixed action bar (WCAG 2.4.11) */
+  html {
+    scroll-padding-bottom: calc(56px + env(safe-area-inset-bottom) + 16px);
+  }
+
+  /* the CCM19 button floats bottom-left above the action bar: keep the last row of links clear of it */
+  .footer-bottom-inner {
+    padding-bottom: 72px;
+  }
+
+  /* Kontakt: the four contact actions as full-height rows */
+  .contact-page-nap {
+    gap: 0;
+  }
+
+  .contact-page-nap strong {
+    margin-bottom: 4px;
+  }
+
+  .contact-page-nap a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    border-top: 1px solid var(--border);
+  }
+
+  .contact-page-nap span + a {
+    margin-top: 10px;
+  }
+
+  .contact-page-nap a:last-of-type {
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Objektservice slider: same look, taller hit area */
+  .objects-card-link {
+    min-height: 44px;
+    margin-top: 8px;
+  }
+
+  /* the open menu hides the CCM19 button (its own link sits in the footer) */
+  body:has(.mobile-nav.is-open) .ccm-root .ccm-settings-summoner {
+    display: none !important;
+  }
+
+}
+
+/* very narrow phones (320–358px): German compounds hyphenate instead of pushing the page sideways */
+@media (max-width: 359px) {
+  h1,
+  h2,
+  h3,
+  p,
+  li,
+  dt,
+  dd,
+  th,
+  td {
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  /* only unbroken strings (addresses, URLs) may break anywhere */
+  :where(a, code) {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* =====================================================================
+   Mobile menu – main links, the service groups as a disclosure list,
+   and the contact bar left visible underneath.
+   ===================================================================== */
+@media (max-width: 820px) {
+  .mobile-nav {
+    height: calc(100dvh - 68px - 56px - env(safe-area-inset-bottom));
+    min-height: 0;
+    max-height: none;
+    padding: 4px clamp(22px, 5.2vw, 84px) 32px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-bottom: 0;
+  }
+
+  .mobile-nav-links {
+    border-top: 0;
+  }
+
+  .mobile-nav-links a {
+    grid-template-columns: 1fr 20px;
+    min-height: 58px;
+    font-size: clamp(20px, 5.6vw, 24px);
+    letter-spacing: -0.03em;
+  }
+
+  .mobile-nav-services {
+    margin-top: 28px;
+  }
+
+  .mobile-nav-label {
+    margin: 0 0 6px;
+    color: var(--brand);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .mobile-nav-services details {
+    border-bottom: 1px solid var(--border);
+  }
+
+  .mobile-nav-services summary {
+    display: flex;
+    min-height: 54px;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font-size: 16px;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .mobile-nav-services summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* chevron right before the label; points down once the group is open */
+  .mobile-nav-chevron {
+    flex-shrink: 0;
+    color: var(--brand);
+    rotate: -90deg;
+  }
+
+  .mobile-nav-services details[open] .mobile-nav-chevron {
+    rotate: 0deg;
+  }
+
+  .mobile-nav-services ul {
+    display: grid;
+    margin: 0;
+    padding: 0 0 10px 28px;
+    list-style: none;
+  }
+
+  .mobile-nav-services ul a {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  .mobile-nav-services ul a[aria-current="page"] {
+    color: var(--brand);
+  }
+
+  /* slide open; browsers without interpolate-size simply open instantly */
+  .mobile-nav-services details::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .mobile-nav-services details:not([open])::details-content {
+    block-size: 0;
+  }
+}
+
+@media (max-width: 820px) and (prefers-reduced-motion: no-preference) {
+  .mobile-nav-chevron {
+    transition: rotate 200ms var(--arrive);
+  }
+
+  .mobile-nav-services details::details-content {
+    transition: block-size 280ms var(--arrive), content-visibility 280ms allow-discrete;
+  }
+}
+
+/* very narrow phones: the contact bar keeps every label on one line */
+@media (max-width: 359px) {
+  .mobile-action-bar a {
+    gap: 6px;
+    padding-inline: 4px;
+    font-size: 13px;
+    overflow-wrap: normal;
+    white-space: nowrap;
   }
 }

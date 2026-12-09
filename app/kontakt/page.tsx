@@ -28,7 +28,7 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="content-page page-width">
+    <div className="content-page page-width motif motif-rings motif-at-tr">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <header className="content-head">
         <h1>Kontakt: Angebot für Ihr Objekt in Lübeck anfragen</h1>

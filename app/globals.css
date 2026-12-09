@@ -1039,20 +1039,6 @@ textarea {
     font-size: 14px;
   }
 
-  .mobile-nav-contact {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    margin-top: 28px;
-  }
-
-  .mobile-nav-contact > a:first-child {
-    color: var(--muted);
-    font-size: 13px;
-  }
-
   .hero-section {
     grid-template-columns: 1fr;
     gap: 38px;

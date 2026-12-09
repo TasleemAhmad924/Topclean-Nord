@@ -30,7 +30,7 @@ export default function AboutPage() {
   };
 
   return (
-    <div className="content-page page-width">
+    <div className="content-page page-width motif motif-rings motif-at-tr">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(schema) }} />
       <header className="content-head">
         <h1>Über die Top Clean Gebäudeservice GmbH aus Lübeck</h1>

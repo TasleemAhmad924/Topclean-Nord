@@ -74,7 +74,7 @@ export default async function GuidePage({ params }: GuideRouteProps) {
   };
 
   return (
-    <article className="content-page page-width">
+    <article className="content-page page-width motif motif-dots motif-at-tr">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(graph) }} />
       <header className="content-head">
         <h1>{guide.title}</h1>

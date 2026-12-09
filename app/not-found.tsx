@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   const services = serviceGroups.flatMap((group) => group.items).slice(0, 8);
   return (
-    <div className="content-page page-width">
+    <div className="content-page page-width motif motif-rings motif-at-tr">
       <header className="content-head">
         <h1>Diese Seite gibt es nicht (mehr).</h1>
         <p className="content-answer">

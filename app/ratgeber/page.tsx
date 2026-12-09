@@ -26,7 +26,7 @@ export default function GuidesPage() {
   };
 
   return (
-    <div className="content-page page-width">
+    <div className="content-page page-width motif motif-dots motif-at-tr">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(list) }} />
       <header className="content-head">
         <h1>Ratgeber für Eigentümer, Verwaltungen und Unternehmen in Lübeck</h1>

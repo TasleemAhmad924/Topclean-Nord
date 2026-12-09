@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function CookieSettingsPage() {
   return (
-    <div className="content-page page-width">
+    <div className="content-page page-width motif motif-dots motif-at-tr">
       <header className="content-head">
         <h1>Cookie-Einstellungen</h1>
       </header>
